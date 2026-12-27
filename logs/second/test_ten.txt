@@ -1,0 +1,8 @@
+n=10: 9733056 types read, by index {0: 1, 1: 36, 2: 519, 3: 4393, 4: 25910, 5: 113235, 6: 374191, 7: 936432, 8: 1754663, 9: 2397178, 10: 2271998, 11: 1365136, 12: 437505, 13: 51231, 14: 627, 15: 1}
+n=10 target 15: 9 pairs, 47 partial tournaments, 5 completions in 1 classes, with reversals 1 classes
+   same 1 classes as in the complete list
+n=10 target 14: 37 pairs, 7150 partial tournaments, 2320 completions in 602 classes, with reversals 628 classes
+   same 628 classes as in the complete list
+n=10 target 13: 87 pairs, 145206 partial tournaments, 316224 completions in 37780 classes, with reversals 51859 classes
+   same 51859 classes as in the complete list
+time 348.5 s

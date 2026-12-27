@@ -1,0 +1,8 @@
+$ ./halves search 18 56 4 search_18_56.log
+n = 18, index >= 56: 191536 types of halves, 68392 of them as Q, 25537260 pairs, 4886 blocks
+(the computer was restarted after 1684 s, when 101 blocks were finished; then the same command again)
+n = 18, index >= 56: 191536 types of halves, 68392 of them as Q, 25537260 pairs, 4886 blocks
+101 blocks were finished before
+all 25537260 pairs searched; partial tournaments by number of placed vertices: 103404482 598786776 866622407 796490176 1942872 1 0 0 0; together 2367246714, at most 270487 for one pair
+RESULT: no tournament with 18 vertices has index >= 56.  [5494 s]
+processor time: 11,150 s in all, measured during the run (other programs were running at the same time)

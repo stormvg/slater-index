@@ -1,0 +1,16 @@
+$ ./more_examples double data/regular_11.txt
+D0(R), 22 vertices:  index 72: 1  index 74: 2  index 75: 7  index 76: 21  index 77: 119  index 78: 183  index 79: 368  index 80: 390  index 81: 119  index 82: 11  index 83: 1  index 84: 1
+D2(R), 24 vertices:  index 88: 1  index 89: 1  index 90: 10  index 91: 13  index 92: 76  index 93: 154  index 94: 194  index 95: 474  index 96: 227  index 97: 67  index 98: 5  index 100: 1
+processor time: 235.725 s   (elapsed: 240.400 s)
+
+$ ./more_examples double data/extremal_10.txt
+D0(R), 20 vertices:  index 67: 1
+$ ./more_examples index drtourn15.txt
+T, 15 vertices:  index 38: 2
+$ ./more_examples index drtourn19.txt
+T, 19 vertices:  index 63: 1  index 64: 1
+$ ./more_examples index drtourn23.txt
+T, 23 vertices:  index 92: 1  index 94: 4  index 95: 32
+
+drtourn15.txt, drtourn19.txt and drtourn23.txt are the lists of the doubly regular tournaments with 15, 19 and 23 vertices at
+https://users.cecs.anu.edu.au/~bdm/data/digraphs.html

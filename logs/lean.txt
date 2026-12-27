@@ -1,0 +1,114 @@
+Check of the files in lean/ in a fresh copy with Lean 4.37.1 and Mathlib v4.37.1 on 26 December 2026, by an ordinary user of a computer with
+four cores and 16 GB of memory; other programs were running at the same time.  The commands are those of lean/README.md.  The second build
+starts from nothing, in the sandbox.  The warning is intended: Challenge.lean states the theorem without a proof.
+
+$ lake build
+✔ [2301/2351] Built Slater.Data (715ms)
+✔ [2302/2351] Built Slater.Checker (1.1s)
+⚠ [2305/2351] Built Challenge (1.0s)
+warning: Challenge.lean:59:8: declaration uses `sorry`
+✔ [2308/2351] Built Slater.Defs (827ms)
+✔ [2310/2351] Built Slater.Lanes (3.1s)
+✔ [2312/2351] Built Slater.Order (1.4s)
+✔ [2314/2351] Built Slater.Tables (1.5s)
+✔ [2316/2351] Built Slater.Search (2.7s)
+✔ [2318/2351] Built Slater.Relabel (1.3s)
+✔ [2320/2351] Built Slater.Examples (1.3s)
+✔ [2322/2351] Built Slater.Halves (1.5s)
+✔ [2324/2351] Built Slater.Small (10s)
+✔ [2326/2351] Built Slater.Compute.RegularA (5.7s)
+✔ [2327/2351] Built Slater.Compute.RegularD (9.1s)
+✔ [2328/2351] Built Slater.Compute.RegularC (10s)
+✔ [2329/2351] Built Slater.Compute.SixC (5.5s)
+✔ [2334/2351] Built Slater.Compute.RegularB (11s)
+✔ [2336/2351] Built Slater.Compute.SixB (4.5s)
+✔ [2338/2351] Built Slater.Compute.SixA (4.9s)
+✔ [2340/2351] Built Slater.Compute.Halves (12s)
+✔ [2342/2351] Built Slater.Fourteen (1.7s)
+✔ [2344/2351] Built Slater.Main (1.2s)
+✔ [2346/2351] Built Slater (773ms)
+✔ [2349/2351] Built Solution (803ms)
+Build completed successfully (2351 jobs).
+processor time: 94.410 s   (elapsed: 55.227 s)
+
+$ rm -rf .lake/build
+
+$ lake comparator --paranoid
+Resolving dependencies
+Building Challenge
+⚠ [2031/2033] Built Challenge (834ms)
+warning: Challenge.lean:59:8: declaration uses `sorry`
+Build completed successfully (2033 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Slater.largest_slaterIndex, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+✔ [2283/2323] Built Slater.Data (533ms)
+✔ [2302/2346] Built Slater.Defs (884ms)
+✔ [2304/2346] Built Slater.Checker (1.2s)
+✔ [2306/2346] Built Slater.Lanes (2.7s)
+✔ [2308/2346] Built Slater.Order (1.4s)
+✔ [2310/2346] Built Slater.Tables (1.6s)
+✔ [2312/2346] Built Slater.Search (2.9s)
+✔ [2314/2346] Built Slater.Relabel (1.3s)
+✔ [2316/2346] Built Slater.Examples (1.6s)
+✔ [2318/2346] Built Slater.Halves (1.6s)
+✔ [2320/2346] Built Slater.Small (11s)
+✔ [2322/2346] Built Slater.Compute.RegularA (7.3s)
+✔ [2324/2346] Built Slater.Compute.RegularC (9.7s)
+✔ [2325/2346] Built Slater.Compute.RegularD (10s)
+✔ [2326/2346] Built Slater.Compute.RegularB (11s)
+✔ [2327/2346] Built Slater.Compute.SixC (5.6s)
+✔ [2332/2346] Built Slater.Compute.SixB (5.2s)
+✔ [2334/2346] Built Slater.Compute.SixA (5.7s)
+✔ [2336/2346] Built Slater.Compute.Halves (13s)
+✔ [2338/2346] Built Slater.Fourteen (2.3s)
+✔ [2340/2346] Built Slater.Main (1.3s)
+✔ [2342/2346] Built Slater (621ms)
+✔ [2344/2346] Built Solution (804ms)
+Build completed successfully (2346 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Slater.largest_slaterIndex, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl _private.Slater.Compute.RegularB.0.Slater.regular_936691_234629_0._proof_1_1: lean4lean took 3114
+[anonymous]:thmDecl _private.Slater.Compute.RegularB.0.Slater.regular_936691_234629_82._proof_1_1: lean4lean took 2290
+[anonymous]:thmDecl _private.Slater.Compute.RegularC.0.Slater.regular_936691_1160460_38._proof_1_1: lean4lean took 3328
+[anonymous]:thmDecl _private.Slater.Compute.RegularD.0.Slater.regular_936691_1160460_88._proof_1_1: lean4lean took 3112
+[anonymous]:thmDecl _private.Slater.Compute.RegularA.0.Slater.regular_1862522_234629_0._proof_1_1: lean4lean took 2509
+[anonymous]:thmDecl _private.Slater.Compute.RegularA.0.Slater.regular_1862522_1160460_0._proof_1_1: lean4lean took 3028
+[anonymous]:thmDecl _private.Slater.Compute.RegularB.0.Slater.regular_936691_234629_35._proof_1_1: lean4lean took 4403
+[anonymous]:thmDecl _private.Slater.Compute.RegularA.0.Slater.regular_1862522_1160460_73._proof_1_1: lean4lean took 1453
+[anonymous]:thmDecl _private.Slater.Compute.Halves.0.Slater.pairs7_47._proof_1_1: lean4lean took 2024
+[anonymous]:thmDecl _private.Slater.Compute.SixB.0.Slater.pairs7_65B._proof_1_1: lean4lean took 5988
+[anonymous]:thmDecl _private.Slater.Compute.SixC.0.Slater.pairs7_65C._proof_1_1: lean4lean took 5954
+[anonymous]:thmDecl _private.Slater.Compute.SixA.0.Slater.pairs7_65A._proof_1_1: lean4lean took 6017
+[anonymous]:thmDecl _private.Slater.Small.0.Slater.step7_3._proof_1_1: lean4lean took 2670
+[anonymous]:thmDecl _private.Slater.Small.0.Slater.step7_1._proof_1_1: lean4lean took 1315
+[anonymous]:thmDecl _private.Slater.Small.0.Slater.step7_2._proof_1_1: lean4lean took 2491
+[anonymous]:thmDecl _private.Slater.Small.0.Slater.lists7._proof_1_1: lean4lean took 4342
+[anonymous]:thmDecl _private.Slater.Compute.Halves.0.Slater.pairs7_56._proof_1_1: lean4lean took 4572
+[anonymous]:thmDecl _private.Slater.Compute.Halves.0.Slater.pairs7_57._proof_1_1: lean4lean took 2513
+[anonymous]:thmDecl _private.Slater.Compute.Halves.0.Slater.pairs7_66._proof_1_1: lean4lean took 6004
+[anonymous]:thmDecl _private.Slater.Compute.Halves.0.Slater.pairs7_67._proof_1_1: lean4lean took 2464
+[anonymous]:thmDecl _private.Slater.Compute.RegularC.0.Slater.regular_936691_1160460_22._proof_1_1: lean4lean took 4156
+[anonymous]:thmDecl _private.Slater.Compute.RegularD.0.Slater.regular_936691_1160460_50._proof_1_1: lean4lean took 3945
+[anonymous]:thmDecl _private.Slater.Compute.RegularD.0.Slater.regular_936691_1160460_73._proof_1_1: lean4lean took 4082
+[anonymous]:thmDecl _private.Slater.Compute.RegularB.0.Slater.regular_936691_234629_52._proof_1_1: lean4lean took 3924
+[anonymous]:thmDecl _private.Slater.Compute.RegularC.0.Slater.regular_936691_1160460_0._proof_1_1: lean4lean took 4009
+checked 9548 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: stats: phases: parse 0.2s (index 0.0s), check 19.8s
+con-leche: stats: check pool: 19.804s wall, 4 workers, 9551 records, busy 70.589s (89.1%); tail 3.040s after the last start, 4 busy then, 3.541s worker-time in it (29.1%)
+con-leche: stats: peak RSS 1.78 GiB
+con-leche: accepted 9551 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 9551 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+elapsed: 407.139 s
+exit status: 0

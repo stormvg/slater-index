@@ -1,0 +1,26 @@
+kernel, 6 -> 7 vertices: 400 tournaments, all tables equal to the plain ones
+kernel, 7 -> 8 vertices: 400 tournaments, all tables equal to the plain ones
+kernel, 8 -> 9 vertices: 400 tournaments, all tables equal to the plain ones
+kernel, 9 -> 10 vertices: 400 tournaments, all tables equal to the plain ones
+kernel, 10 -> 11 vertices: 400 tournaments, all tables equal to the plain ones
+kernel, 11 -> 12 vertices: 400 tournaments, all tables equal to the plain ones
+kernel, 12 -> 13 vertices: 400 tournaments, all tables equal to the plain ones
+kernel, 13 -> 14 vertices: 20 tournaments, all tables equal to the plain ones
+kernel, 14 -> 15 vertices: 20 tournaments, all tables equal to the plain ones
+kernel, 15 -> 16 vertices: 20 tournaments, all tables equal to the plain ones
+kernel, 16 -> 17 vertices: 20 tournaments, all tables equal to the plain ones
+kernel, 17 -> 18 vertices: 20 tournaments, all tables equal to the plain ones
+q=4: 300 tournaments, 4800 subsets U: (N) holds, need() exact; equality in 2618 cases
+q=5: 300 tournaments, 9600 subsets U: (N) holds, need() exact; equality in 3375 cases
+q=6: 200 tournaments, 12800 subsets U: (N) holds, need() exact; equality in 2754 cases
+q=7: 100 tournaments, 12800 subsets U: (N) holds, need() exact; equality in 1696 cases
+q=8: 20 tournaments, 5120 subsets U: (N) holds, need() exact; equality in 325 cases
+q=9: 20 tournaments, 10240 subsets U: (N) holds, need() exact; equality in 356 cases
+q=3: 3000 planted tournaments found with target i(T) and not with i(T)+1 (other completions met: 2762); by index {0: 25, 1: 116, 2: 398, 3: 783, 4: 1678}
+q=4: 3000 planted tournaments found with target i(T) and not with i(T)+1 (other completions met: 6415); by index {1: 1, 2: 17, 3: 79, 4: 160, 5: 291, 6: 316, 7: 453, 8: 1683}
+q=5: 3000 planted tournaments found with target i(T) and not with i(T)+1 (other completions met: 11774); by index {5: 11, 6: 29, 7: 76, 8: 122, 9: 219, 10: 221, 11: 159, 12: 216, 13: 1083, 14: 856, 15: 8}
+q=6: 2000 planted tournaments found with target i(T) and not with i(T)+1 (other completions met: 14850); by index {8: 3, 9: 1, 10: 6, 11: 24, 12: 36, 13: 68, 14: 119, 15: 110, 16: 98, 17: 87, 18: 70, 19: 137, 20: 609, 21: 632}
+q=7: 600 planted tournaments found with target i(T) and not with i(T)+1 (other completions met: 7044); by index {14: 1, 16: 1, 17: 9, 18: 10, 19: 12, 20: 19, 21: 24, 22: 34, 23: 23, 24: 26, 25: 20, 26: 20, 27: 25, 28: 76, 29: 267, 30: 33}
+q=8: 60 planted tournaments found with target i(T) and not with i(T)+1 (other completions met: 2094); by index {24: 2, 25: 2, 26: 2, 27: 1, 28: 1, 29: 2, 30: 2, 31: 1, 32: 3, 33: 2, 34: 4, 35: 2, 36: 1, 37: 5, 38: 15, 39: 11, 40: 4}
+q=9: 6 planted tournaments found with target i(T) and not with i(T)+1 (other completions met: 821); by index {39: 1, 41: 1, 45: 1, 46: 1, 48: 1, 50: 1}
+time 220.2 s

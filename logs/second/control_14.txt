@@ -1,0 +1,6 @@
+$ ./control 14 31 6 1 3 3
+n=14: 530725 steps, 2629 starts, best index reached by start {27: 1, 28: 57, 29: 748, 30: 1602, 31: 221}
+22 classes with index at least 31
+38e,cb4,1558,2662,1a49,2915,30a3,323c,28da,1966,3f1,24cd,d2b,1617 index 31: found again among 24 completions of its pair (i(P), i(Q)) = (7, 7), 96676 partial tournaments, 0.1 s
+38e,5f0,1a32,2c46,1649,2899,3125,195c,263c,30ea,ae5,2353,d2b,1497 index 31: found again among 24 completions of its pair (i(P), i(Q)) = (7, 7), 96676 partial tournaments, 0.1 s
+38e,cb4,1558,1a62,2649,2915,30a3,323c,28da,2566,9e9,12d5,733,1c0f index 31: found again among 24 completions of its pair (i(P), i(Q)) = (7, 7), 96676 partial tournaments, 0.1 s

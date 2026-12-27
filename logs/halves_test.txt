@@ -1,0 +1,15 @@
+$ ./halves test
+ok      types with up to 8 vertices: numbers, index against all rankings (up to 7), largest index
+ok      canonical form and index of 300 random tournaments after relabelling and reversal
+ok      vector tables against the straight versions, 60 random tournaments with 3 to 10 vertices
+ok      vector tables against the subset recursion, random tournaments with 11 to 19 vertices
+ok      tournaments with restricted subtournaments, vertex by vertex against all types with up to 8 vertices
+ok      n = 6: 4 tournaments of index 4, none of larger index
+ok      n = 8: 66 tournaments of index 8, none of larger index
+ok      n = 10: 1 tournaments of index 15, none of larger index
+ok      n = 12: 10 tournaments of index 22, none of larger index
+ok      n = 16: a known tournament of index 41 is found again from its pair of halves (9052 partial ones)
+ok      n = 18: a known tournament of index 55 is found again from its pair of halves (368154 partial ones)
+ok      n = 9 by extension: 8 tournaments of index 12, none of larger index
+all tests passed
+processor time: 7.111 s   (elapsed: 7.100 s)

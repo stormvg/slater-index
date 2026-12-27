@@ -1,0 +1,582 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{tikz}
+\tikzset{v/.style={circle,draw,inner sep=0pt,minimum size=5.5mm,font=\small},a/.style={-stealth},b/.style={-stealth,dashed}}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\sm}{\setminus}
+\newcommand{\In}{\operatorname{in}}
+
+\newcommand{\AuthorName}{Anton Storm van's Gravesande}
+\newcommand{\AuthorAddress}{Independent researcher, Munich, Germany}
+\newcommand{\AuthorEmail}{antonstorm@mail.de}
+\newcommand{\PaperDate}{26 December 2026}
+\newcommand{\RepositoryAddress}{\url{https://github.com/stormvg/slater-index}}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,
+  literate={ℕ}{{$\mathbb{N}$}}1 {∃}{{$\exists$}}1 {∀}{{$\forall$}}1 {¬}{{$\neg$}}1 {≠}{{$\neq$}}1 {→}{{$\to$}}1
+           {↔}{{$\leftrightarrow$}}1 {∧}{{$\wedge$}}1 {×}{{$\times$}}1 {≤}{{$\leq$}}1}
+
+\title[The largest Slater index of tournaments with up to 19 vertices]%
+{The largest Slater index\\ of tournaments with up to 19 vertices}
+\author{\AuthorName}
+\address{\AuthorAddress}
+\email{\AuthorEmail}
+\date{\PaperDate}
+\subjclass[2020]{Primary 05C20; Secondary 05C35, 05-08, 68V20}
+\keywords{tournament, Slater index, feedback arc set, linear ordering problem, median order, exhaustive search,
+formal proof}
+
+\begin{document}
+
+\begin{abstract}
+The Slater index of a tournament is the least number of arcs whose reversal makes it transitive, that is, the size of a
+minimum feedback arc set.  Let $I(n)$ be the largest Slater index of a tournament with $n$ vertices.  The values for
+$n\le 13$ have been known since 1975, and the bounds $31$--$32$ for $n=14$ and $38$--$39$ for $n=15$ date from the same year.
+We show that $I(14),\dots,I(19)=31,38,41,49,55,64$.  Tournaments with these indices were known; we prove that no larger index
+is possible.  The vertices are split into two halves, and the arcs between them are searched exhaustively.  An inequality of
+Bermond, applied to subsets of every size of one half, keeps this search short: it takes a tenth of a second for $n=14$ and
+about three hours of processor time each for $n=16$ and $n=18$.  For $n\le 15$ the result has been formalized in Lean~4; for
+$16\le n\le 19$ the upper bounds rest on two programs that share no code.  As consequences, Bermond's conjecture
+$I(2p+1)=I(2p)+p$ of 1972, known for $p\le 6$, holds for $p\le 9$, and the known upper bounds for $20\le n\le 31$ are improved.
+A doubling of quadratic residue tournaments gives examples for $14\le n\le 17$ and the new bounds $I(22)\ge 84$ and
+$I(23)\ge 95$.  We also determine all tournaments with $n\le 15$ vertices and index $I(n)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{tournament} is a directed graph with exactly one arc between any two vertices; if the arc goes from $x$ to $y$, we
+say that $x$ \emph{beats}~$y$.  In a \emph{ranking} (linear order) of the vertices, an arc is \emph{backward} if the vertex
+further down beats the vertex further up.  The \emph{Slater index} $i(T)$ of a tournament $T$ is the least number of
+backward arcs over all rankings; a ranking that attains it is called \emph{best}.  The index is also the least number of arcs
+whose reversal makes $T$ \emph{transitive}, that is, free of cycles, and the size of a minimum \emph{feedback arc set}, a set of
+arcs that meets every cycle.
+Slater~\cite{Slater1961} proposed it to measure the inconsistency of paired comparisons.  In optimization, finding a best
+ranking is the linear ordering problem for an unweighted tournament~\cite{CharonHudry2010}; it is
+NP-hard~\cite{Alon2006,CharbitThomasseYeo2007,Conitzer2006}.
+
+How large can the index be?  Let $I(n)$ be the largest value of $i(T)$ over all tournaments with $n$ vertices, sequence
+A003141 of~\cite{OEISA003141}.
+This number is needed to normalize the index, for example in an ecological measure of the intransitivity of
+competition~\cite{Petraitis1979,LairdSchamp2018}.
+Erd\H{o}s and Moon~\cite{ErdosMoon1965} asked
+for the complementary number $\binom n2-I(n)$, the largest $m$ such that every tournament with $n$ vertices has a ranking in
+which at least $m$ arcs are not backward; the difference $\frac12\binom n2-I(n)$ is of order
+$n^{3/2}$~\cite{Spencer1971,Spencer1980,FernandezDeLaVega1983}.  The exact values are given for $n\le 9$ by
+Reid~\cite{Reid1969} and for $n=10$ and $n=11$ by Bermond~\cite{Bermond1972}, who also stated the upper bounds $22$ and
+$28$ for $n=12$ and $n=13$.  Hardouin Duparc~\cite{HardouinDuparc1975} found tournaments that attain these two bounds, and
+proved $31\le I(14)\le 32$ and $38\le I(15)\le 39$.  These are still the bounds in the survey by Charon and
+Hudry~\cite{CharonHudry2010}.  Kotzig~\cite{Kotzig1975} studied the same number under the name \emph{maximal order
+of cyclicity}, and Bermond and Kodratoff~\cite{BermondKodratoff1976} proved a lower bound that Kotzig had conjectured.
+
+\begin{theorem}\label{main}
+$I(14)=31$, $I(15)=38$, $I(16)=41$, $I(17)=49$, $I(18)=55$ and $I(19)=64$.
+\end{theorem}
+
+\begin{table}[ht]
+\caption{The largest Slater index $I(n)$, and the bounds known before for $n\ge 14$.}\label{values}
+\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lccccccccccccccccccc@{}}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19\\
+\midrule
+$I(n)$ & 0 & 0 & 1 & 1 & 3 & 4 & 7 & 8 & 12 & 15 & 20 & 22 & 28 & \textbf{31} & \textbf{38} & \textbf{41} & \textbf{49} &
+\textbf{55} & \textbf{64}\\
+before & &&&&&&&&&&&&& 31--32 & 38--39 & 41--44 & 49--52 & 55--58 & 64--67\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A tournament $T$ with $n$ vertices is called \emph{extremal} if $i(T)=I(n)$.  It is \emph{regular} if every vertex beats
+$(n-1)/2$ others, and \emph{nearly regular} if every vertex beats $n/2$ or $n/2-1$ others.
+Bermond~\cite[p.~24]{Bermond1972} conjectured that $I(2p+1)=I(2p)+p$ for all $p$ (Conjecture~2) and noted that this
+implies two further conjectures: for odd $n$ all extremal tournaments are regular (Conjecture~1), and for every $n$ some
+extremal tournament is regular or nearly regular (Conjecture~3).
+
+\begin{corollary}\label{conjecture}
+Bermond's Conjectures 1, 2 and 3 hold for all $n\le 19$.
+\end{corollary}
+
+For $n\le 13$ this follows from the values known before.
+A further conjecture~\cite[p.~23]{Bermond1972}, that $I(n)$ equals
+the upper bounds known at that time for $12\le n\le 25$, holds only for $n=12$ and $n=13$: the bounds of Hardouin Duparc
+refute it for $n=14$, $15$ and $18\le n\le 23$, those in Tables~\ref{values} and~\ref{large} for $n=16$, $17$, $24$
+and~$25$.  For large $n$ the scores of the extremal tournaments are known to be close to those of a regular
+one~\cite{CharonHudry2003}.
+
+\begin{theorem}\label{extremal}
+For $n=3,\dots,15$ the number of extremal tournaments with $n$ vertices up to isomorphism is
+$1,\ 3,\ 1,\ 4,\ 2,\ 66,\ 8,\ 1,\ 1,\ 10,\ 2,\ 56,\ 12$.
+\end{theorem}
+
+For $n\le 11$ these numbers are due to Bermond~\cite{Bermond1972} and Hardouin Duparc~\cite{HardouinDuparc1975}; the
+latter also knew two extremal tournaments with $13$ vertices.  Finally, the values of Theorem~\ref{main} lead to better
+upper bounds for $20\le n\le 31$, and the construction of Section~\ref{lower} gives better lower bounds for $n=22$ and
+$n=23$ (Table~\ref{large}).
+
+\subsection*{What the results rest on}  The lower bounds are checked in less than two minutes by a short program.  The upper
+bounds need three exhaustive searches, for $n=14$, $16$ and $18$.  For $n=14$, and hence for $n=15$, the whole proof
+including the search has been formalized in Lean~4 (Section~\ref{lean}).  The bounds $I(16)\le 41$ and $I(18)\le 55$, on
+which those for $n=17$ and $n=19$ depend, rest on two programs in different languages that share no code
+and were written in separate sessions of the AI system named at the end of this paper; see Section~\ref{checks}.  Both
+programs use the conditions of Section~\ref{inequality}; the second session was given the method and the results to be
+confirmed, but not the first program.  Theorem~\ref{extremal} is not part of the formal proof.  Its lists for $n=8$, $10$,
+$12$ and $14$ were found by both programs, and those for odd $n$ follow from them by Lemma~\ref{oddeven}(c).  The upper
+bounds for $20\le n\le 31$ depend on Theorem~\ref{main} and on a short run, which was also made with two programs.  The
+programs, their logs, the formal proof and the lists are available at~\cite{Repository}.
+
+\subsection*{Earlier work on the method}  The splitting inequality used here (Lemma~\ref{split}) is a proposition
+of Bermond~\cite[p.~11]{Bermond1972}, which is also, as he notes on p.~25, in the thesis of Chaty~\cite{Chaty1971}; it is
+Property~5 of Hardouin Duparc~\cite{HardouinDuparc1975} and Theorem~21 in~\cite{CharonHudry2010}.  Bermond's proof of an
+inequality of Jung~\cite{Jung1970} applies it to subsets of a half that consists of vertices with few defeats. Jung's
+inequality gives the upper bounds $44$ and $52$ in Table~\ref{values}; Bermond and Hardouin Duparc improved it for other $n$
+with one or two well-chosen subsets, the latter to $58$ and $67$ for $n=18$ and $n=19$. Hardouin Duparc also went through
+cases for the two halves~\cite[pp.~38--39]{HardouinDuparc1975}: for $n=10$, to show that there is only one extremal
+tournament, and for $n=14$ with both halves extremal, where the tournaments on one half and three vertices of the other were
+studied exhaustively.  What we add is to search all pairs of halves by computer and to use the inequality at every stage of
+the search, for subsets of every size.
+
+The first tournaments of index $31$ and $38$ were found by Hardouin Duparc~\cite{HardouinDuparc1975}, those of index $55$
+and $64$ by Bermond and Kodratoff~\cite{BermondKodratoff1976}, and those of index $41$ and $49$ by
+Gunananthan~\cite{Gunananthan2026}, who published them in December 2026 together with examples for eight larger~$n$.
+Our examples with $16$ and $17$ vertices are isomorphic neither to these nor to their reverses.
+
+\section{Odd and even numbers of vertices}\label{parity}
+
+In a nearly regular tournament $S$ with $2p$ vertices, $p$ vertices beat $p$ others and $p$ vertices beat $p-1$ others.  Let
+$S^+$ be the tournament that arises from $S$ by adding a vertex that beats the former and is beaten by the latter.  It is
+regular.
+
+\begin{lemma}\label{oddeven}
+Let $T$ be a tournament with $2p+1$ vertices.
+\begin{enumerate}
+\item[(a)] If $x$ beats $r$ vertices and is beaten by $s$, then $i(T)\le i(T-x)+\min(r,s)$.  Hence
+$I(2p+1)\le I(2p)+p$.
+\item[(b)] If $T$ is regular, then $i(T)=i(T-x)+p$ for every vertex~$x$.
+\item[(c)] $I(2p+1)=I(2p)+p$ if and only if some extremal tournament with $2p$ vertices is nearly regular.  In this case
+the extremal tournaments with $2p+1$ vertices are the tournaments $S^+$ for the nearly regular extremal tournaments $S$ with
+$2p$ vertices, and deleting any vertex from them leaves such an~$S$.
+\end{enumerate}
+\end{lemma}
+
+Part (a) is due to Erd\H{o}s and Moon~\cite{ErdosMoon1965}, the rest to Hardouin Duparc~\cite[Properties~2
+and~3]{HardouinDuparc1975}.
+
+\begin{proof}
+(a) Put $x$ at the top or at the bottom of a best ranking of $T-x$.  Note that $\min(r,s)\le p$.
+
+(b) In any ranking of a regular tournament the first vertex can be moved to the last place without changing the number of
+backward arcs, because it beats $p$ vertices and is beaten by $p$ vertices.  So some best ranking of $T$ begins with~$x$.
+It has $p$ backward arcs at $x$ and at least $i(T-x)$ others.  The other inequality is~(a).
+
+(c) Let $S$ be extremal and nearly regular with $2p$ vertices.  By~(b), $i(S^+)=I(2p)+p$.  With (a), $I(2p+1)=I(2p)+p$, and
+$S^+$ is extremal.  Conversely, suppose that this equation holds, and let $T$ be extremal with $2p+1$ vertices.  In (a) we
+have $\min(r,s)\le p$ and $i(T-x)\le I(2p)$, so both are equalities, for every vertex~$x$.  Hence $T$ is regular,
+$S=T-x$ is extremal and nearly regular, and $T=S^+$.
+\end{proof}
+
+By (c), Conjecture~2 for $p$ is equivalent to Conjecture~3 for $n=2p$, and it implies Conjectures 1 and~3 for $n=2p+1$.
+Moreover, Theorem~\ref{main} and Corollary~\ref{conjecture} follow if we show two things for $n=14$, $16$ and $18$: some
+nearly regular tournament with $n$ vertices has index $31$, $41$ and $55$, respectively (Section~\ref{lower}), and no
+tournament with $n$ vertices has a larger index (Sections~\ref{inequality} and~\ref{search}).
+
+\section{Lower bounds: a doubling construction}\label{lower}
+
+Let $R$ be a regular tournament with $\ell$ vertices.  The tournament $D_0(R)$ has two copies $x$, $x'$ of every vertex $x$
+of~$R$.  For $x$ and $y$ in $R$,
+\begin{itemize}
+\item $x$ beats $y$, $x$ beats $y'$, and $y'$ beats $x'$, if $x$ beats $y$ in $R$;
+\item $y'$ beats $x$ if $x$ does not beat $y$ in $R$, in particular if $x=y$.
+\end{itemize}
+Every $x$ beats $\ell-1$ and every $x'$ beats $\ell$ vertices, so $D_0(R)$ is nearly regular.  Three more vertices $a$, $b$, $c$
+are added one after the other: every $x$ beats $a$ and $b$ and is beaten by~$c$; every $x'$ is beaten by $a$ and $b$ and
+beats~$c$; and $a$ beats $b$, $b$ beats $c$, and $c$ beats~$a$.  Let $D_j(R)$ be the tournament with $2\ell+j$ vertices that is
+obtained in this way.  Then $D_1(R)=D_0(R)^+$ is regular, $D_2(R)$ is nearly regular, and $D_3(R)=D_2(R)^+$ is regular.
+Figure~\ref{picture} shows the arcs.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\node[v] (x) at (0,1.4) {$x$}; \node[v] (y) at (2.2,1.4) {$y$};
+\node[v] (X) at (0,0) {$x'$}; \node[v] (Y) at (2.2,0) {$y'$};
+\draw[a] (x)--(y); \draw[a] (x)--(Y); \draw[a] (X)--(y); \draw[b] (Y)--(X); \draw[a] (X)--(x); \draw[a] (Y)--(y);
+\node[v] (z) at (5.4,1.4) {$x$}; \node[v] (Z) at (5.4,0) {$x'$};
+\node[v] (A) at (7.2,1.7) {$a$}; \node[v] (B) at (8.6,0.7) {$b$}; \node[v] (C) at (7.2,-0.3) {$c$};
+\draw[a] (Z)--(z); \draw[a] (z)--(A); \draw[a] (z)--(B); \draw[a] (C)--(z); \draw[a] (A)--(Z); \draw[a] (B)--(Z); \draw[a] (Z)--(C);
+\draw[a] (A)--(B); \draw[a] (B)--(C); \draw[a] (C)--(A);
+\end{tikzpicture}
+\caption{The doubling.  Left: the arcs between the copies of two vertices, if $x$ beats $y$ in $R$; the dashed arc is reversed
+in the second copy.  Right: the additional vertices $a$, $b$, $c$.}\label{picture}
+\end{figure}
+
+A regular tournament is \emph{doubly regular} if the number of vertices that beat both $x$ and $y$ is the same for all pairs of
+vertices $x\ne y$.  If $R$ is doubly regular, then so is $D_1(R)$; this doubling is due to Reid and
+Brown~\cite{ReidBrown1972}.
+Lower bounds for the Slater index of doubly regular tournaments are proved in~\cite{Satake2019,BoussairiEtAl2022}.
+For a prime number $\ell\equiv 3\pmod 4$ let $Q_\ell$ be the \emph{quadratic residue
+tournament} on $\Z_\ell$, in which $x$ beats $y$ if $y-x$ is a nonzero square.  It is doubly regular.  Note that
+$D_1(Q_3)\cong Q_7$.
+
+\begin{proposition}\label{examples}
+The tournaments $D_j(Q_\ell)$ for $\ell=3,7,11$ have the indices in Table~\ref{doubled}.  Moreover, $i(Q_{19})=64$ and
+$i(Q_{23})=92$, and deleting one vertex leaves index $55$ and~$81$.
+\end{proposition}
+
+\begin{table}[ht]
+\caption{The index of the tournaments $D_j(Q_\ell)$ with $2\ell+j$ vertices.}\label{doubled}
+\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+ & $j=0$ & $j=1$ & $j=2$ & $j=3$\\
+\midrule
+$\ell=3$ \ ($6$ to $9$ vertices) & 4 & 7 & 8 & 12\\
+$\ell=7$ \ ($14$ to $17$ vertices) & 31 & 38 & 41 & 49\\
+$\ell=11$ \ ($22$ to $25$ vertices) & 84 & 95 & 100 & 112\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This is a finite computation.  For a set $X$ of vertices and $y\in X$ let $\In_X(y)$ be the number of vertices of $X$ that
+beat~$y$.  If $f(X)$ is the index of the subtournament on $X$, then $f(\emptyset)=0$ and
+\begin{equation}\label{subsets}
+f(X)=\min_{y\in X}\bigl(f(X\sm\{y\})+\In_X(y)\bigr),
+\end{equation}
+because a vertex $y$ at the top of a ranking of $X$ is the end of $\In_X(y)$ backward
+arcs~\cite{Lawler1964,RemageThompson1966}.
+With at most $2^{25}$ subsets this takes less than two minutes.  By
+Lemma~\ref{oddeven}(b) the columns $j=1$ and $j=3$ also follow from the other two.  As a further check, the branch-and-bound
+program that Charon and Hudry distribute~\cite{HudryProgram} returns the same indices for $14$ to $19$, $22$ and $23$ vertices.
+
+By Theorem~\ref{main} and Table~\ref{values}, all eight tournaments in the first two rows are extremal, and for $n=3$, $7$,
+$11$, $15$ and $19$ some doubly regular tournament is extremal.  In the third row, $100$ and $112$ equal the indices of the
+examples of Gunananthan~\cite{Gunananthan2026} for $n=24$ and $n=25$, while $84$ and $95$ exceed the values $82$ and $93$
+given there for $n=22$ and $n=23$.  We do not know whether these four tournaments are extremal.
+Among the tournaments $D_j(R)$, where $R$ is any of the $1223$ regular tournaments with eleven vertices, they have the largest
+index for each~$j$.  And none of the $37$ doubly regular tournaments with $23$ vertices~\cite{McKayDigraphs} has an index
+above~$95$.
+
+Charon and Hudry~\cite[Open problem~5]{CharonHudry2010} ask whether $Q_n$ is extremal for every prime $n\equiv 3\pmod 4$.
+This is true for $n=3$, $7$, $11$ and $19$, but not for $n=23$, since $92<95$; the value $93$ of~\cite{Gunananthan2026} had
+already shown this.
+
+\section{The splitting inequality}\label{inequality}
+
+For a set $X$ of vertices of $T$ let $T[X]$ be the subtournament on $X$.
+
+\begin{lemma}[Bermond]\label{split}
+Let $V$ be the vertex set of $T$, and let $X\subseteq V$ be a set of $k$ vertices each of which is beaten by at most
+$h$ vertices of~$T$.  Then
+\[
+  i(T)\ \le\ i(T[X])+i(T[V\sm X])+hk-\tbinom k2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Rank $X$ in a best order and then $V\sm X$ in a best order.  The backward arcs between the two parts are the arcs from
+$V\sm X$ to $X$.  At most $hk$ arcs end in $X$, and $\binom k2$ of them start in~$X$.
+\end{proof}
+
+Let $n=2q$ and $h=q-1$.  Call a vertex \emph{low} if at most $h$ vertices beat it.  (It has a low number of defeats; the low
+vertices will be ranked first.)  A vertex that is not low beats at most $h$ vertices, so it is low in the tournament with all
+arcs reversed.  Reversal does not change the index.  Therefore we may assume that $T$ has at least $q$ low vertices.  Let $P$
+be a set of $q$ low vertices and $Q$ the set of the other $q$ vertices.  Lemma~\ref{split} with $X=P\sm U$ gives the following.
+
+\begin{proposition}\label{conditions}
+If $i(T)\ge t$, then for every subset $U$ of $P$, with $k=|P\sm U|$,
+\begin{equation}\label{all}
+  i(T[Q\cup U])\ \ge\ \tau(U):=t-i(T[P\sm U])-hk+\tbinom k2 .
+\end{equation}
+In particular \textup{(}$U=\emptyset$\textup{)}, $i(T[P])+i(T[Q])\ge t-\binom q2$.
+\end{proposition}
+
+The bounds $\tau(U)$ depend on $T[P]$ only.  There are $2^q$ conditions, and the condition for $U=P$ is $i(T)\ge t$.
+
+\begin{example}\label{small}
+\emph{$I(8)\le 8$.}  Let $q=4$ and $t=9$.  By the last statement $i(T[P])+i(T[Q])\ge 3$, but $I(4)=1$.
+
+\emph{$I(10)\le 15$.}  Let $q=5$ and $t=16$.  Now $i(T[P])+i(T[Q])\ge 6=2I(5)$, so $T[P]$ is the only tournament with
+five vertices and index~$3$, the regular one.  Deleting a vertex $x$ leaves index $1$.  For $U=\{x\}$ condition
+(\ref{all}) says $i(T[Q\cup\{x\}])\ge 16-1-16+6=5$, but $I(6)=4$.
+
+\emph{$I(12)\le 22$, first step.}  Let $q=6$ and $t=23$.  Both halves must have index $4=I(6)$, which leaves $4\cdot 4$ pairs.
+If four vertices of $P$ form a transitive tournament and $U$ consists of the other two, then (\ref{all}) says
+$i(T[Q\cup U])\ge 23-0-20+6=9$, but $I(8)=8$.  Only one of the four extremal tournaments with six vertices contains no such
+four vertices, so $T[P]$ is known.  The search described next excludes the four remaining pairs.
+\end{example}
+
+\section{The search}\label{search}
+
+It remains to show that
+\begin{equation}\label{three}
+  I(14)\le 31,\qquad I(16)\le 41,\qquad I(18)\le 55 .
+\end{equation}
+To prove $I(2q)<t$, we show that there is no tournament $T$ with $2q$ vertices and a set $P$ of $q$ low vertices, with
+complement $Q$, that satisfies (\ref{all}) for all $U\subseteq P$.  Up to isomorphism there are $456$, $6{,}880$ and
+$191{,}536$ tournaments with $7$, $8$ and $9$ vertices.  We go through all pairs of isomorphism types for $T[P]$ and $T[Q]$ with
+\[
+  i(T[P])+i(T[Q])\ge t-\tbinom q2 .
+\]
+For each pair, the arcs between $P$ and $Q$ are chosen for one vertex of $P$ after the other.
+
+\subsection*{One step}  Let $U\subset P$ be the set of the vertices placed so far, so that $T[Q\cup U]$ is known.  For every
+$x\in P\sm U$ we keep the list $C(x)$ of all \emph{rows} that are still possible, where the row of $x$ is the set of the
+vertices of $Q$ that beat it.  At the start, $C(x)$ consists of all sets of at most $h-\In_P(x)$ vertices of~$Q$, since $x$ is
+low.  At the start and after each step every list is reduced: a row stays in $C(x)$ only if it gives $T[Q\cup U\cup\{x\}]$ at
+least the index $\tau(U\cup\{x\})$, as (\ref{all}) demands.  If some list becomes empty, the search goes back.  Otherwise a
+vertex with the shortest list is placed next, with each of its rows in turn.  Symmetries of $T[P]$ and $T[Q]$ are not used.
+
+If $T$ satisfies (\ref{all}) for all $U$, its rows are never removed.  So every such $T$ is found.  Conversely, the last
+step checks (\ref{all}) for $U=P$, so everything that is found has index at least~$t$.  On the way, (\ref{all}) is used only
+for the sets $U\cup\{x\}$, about $q^2/2$ of the $2^q$ subsets of $P$, but these have every size.
+
+\subsection*{Testing all rows at once}  Let $W=Q\cup U$ and $m=|W|$.  For all $J\subseteq W$ we need the index $g(J)$ of the
+tournament that arises from $T[W]$ by adding a vertex $x$ that is beaten exactly by the vertices in~$J$; for $x\in P\sm U$ the
+set $J$ consists of the row of $x$ and the vertices of $U$ that beat~$x$.  Consider the rankings in which $A$ is the set of the
+vertices above~$x$.  With $f$ from (\ref{subsets}), the best of them has
+\begin{equation}\label{insert}
+  f(A)+f(W\sm A)+\Bigl(\sum_{y\in A}\In_W(y)-\tbinom{|A|}2\Bigr)+|A\bigtriangleup J|
+\end{equation}
+backward arcs.  The bracket counts the arcs from $W\sm A$ to $A$.  The last term belongs to $x$: it beats the vertices
+of $A\sm J$ and is beaten by those of $J\sm A$.  So $g(J)$ is the minimum over $A$ of a function of $A$ plus the
+distance $|A\bigtriangleup J|$.  Such a minimum can be taken one coordinate at a time: start with the first three terms
+as a function $g$ on the subsets, and for each $v\in W$ replace $g(J)$ by
+$\min\bigl(g(J),\,g(J\bigtriangleup\{v\})+1\bigr)$ for all~$J$.  This gives all $2^m$ values with about $m2^m$
+operations.  When a vertex is placed, $f$ is known for half of the subsets already.
+
+\subsection*{Results}  Table~\ref{runs} shows the searches with $t=I(n)+1$.  Nothing was found, which proves
+(\ref{three}).
+
+\begin{table}[ht]
+\caption{The searches for tournaments with $n=2q$ vertices and index at least~$t$.  Partial tournaments consist of $T[Q]$ and
+at least one placed vertex of~$P$; their number depends on the numbering of the vertices and on the choice among equally long
+lists.  The time is processor time, summed over all cores.}\label{runs}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $t$ & types of halves & pairs $(T[P],T[Q])$ & partial tournaments & time\\
+\midrule
+ 8 &  9 &      4 &        0 &             0 & $<0.1$ s\\
+10 & 16 &     12 &        1 &             0 & $<0.1$ s\\
+12 & 23 &     56 &       16 &            48 & $<0.1$ s\\
+14 & 32 &    456 &   2{,}215 &   102{,}072 & 0.1 s\\
+16 & 42 & 6{,}880 & 808{,}740 & 3{,}198{,}869{,}556 & 3.1 h\\
+18 & 56 & 191{,}536 & 25{,}537{,}260 & 2{,}367{,}246{,}714 & 3.1 h\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The searches are short because the bounds in (\ref{all}) are close to the largest possible indices.  For $n=14$ and $t=32$, the
+tournaments $T[Q\cup U]$ with $8,\dots,13$ vertices must have index at least $7$, $9$, $13$, $16$, $21$, $26$, while the maxima
+are $8$, $12$, $15$, $20$, $22$, $28$.  Only $51{,}859$ of the $9{,}733{,}056$ tournaments with ten vertices have index
+at least~$13$.
+
+\section{Checks}\label{checks}
+
+The main program is written in C++ (\texttt{halves.cpp}).  It generates the types of the halves itself; their numbers
+agree with sequence A000568 of~\cite{OEISA000568}.  The following checks were made.
+
+\emph{Known results.}  With $t=I(n)+1$ the program confirms the values for $n=6$, $8$, $10$, $12$, and with $t=I(n)$ it finds
+$4$, $66$ and $1$ extremal tournaments for $n=6$, $8$, $10$, as in the
+literature~\cite{Bermond1972,HardouinDuparc1975}.  For $n=10$ and $t=13$ it finds $51{,}859$ tournaments.  These are exactly
+the tournaments of index at least $13$ in the list of all tournaments with ten vertices, which we generated with
+nauty~\cite{McKayPiperno2014}.
+
+\emph{A target that is reached.}  For $n=14$ and $t=31$ the search finds $56$ tournaments.  With halves of eight and nine
+vertices the complete search was not made for such targets, but the pairs of halves of two known tournaments were tried: for
+$D_2(Q_7)$ and $t=41$, and for $Q_{19}$ without a vertex and $t=55$, the program finds the given tournament again.
+
+\emph{A second program.} The second program is written in Rust.  The session of the AI system that wrote it was given
+Proposition~\ref{conditions}, the idea of testing all rows at once and the results to be confirmed, but no part of the first
+program.  The second program fixes the number of defeats of every vertex of $P$ in advance and uses (\ref{all}) with the sum
+of these numbers over $P\sm U$ in place of~$hk$; and it tests pairs of vertices of $P$ with a table made once for
+each~$T[Q]$.  So the numbers of partial tournaments are different, but the pairs of halves and the results can be compared.
+It finds the same $51{,}859$ tournaments for $n=10$ and the same $56$ for $n=14$, and none for the pairs $(n,t)$ in
+Table~\ref{runs}; for $n=16$ and $n=18$ it went through $1{,}703{,}912{,}430$ and $886{,}760{,}824$ partial tournaments.
+It, too, finds given tournaments of index $41$ and $55$ again from their pairs of halves.
+
+\emph{The lists.}  The subtournaments that remain when one vertex is deleted from the $2$ and $12$ extremal tournaments with $13$
+and $15$ vertices are, up to isomorphism, exactly the $10$ and $56$ extremal tournaments with $12$ and $14$ vertices, as
+Lemma~\ref{oddeven}(c) demands.
+
+\emph{How to repeat the checks.}  In~\cite{Repository}, \texttt{check\_examples.py} computes the indices in
+Proposition~\ref{examples}, and \texttt{check14.py}, which needs only the standard library of Python, repeats the
+search for $n=14$ in less than a minute; it also confirms by counting labelled copies that its list of the $456$ types is
+complete.
+The search with \texttt{halves.cpp} takes a tenth of a second for $n=14$, and a different proof for $n=14$, which adds one vertex
+at a time to tournaments with ten vertices, takes about $25$ minutes of processor time (\texttt{layers14.cpp}).
+
+\section{The formal proof for \texorpdfstring{$n\le15$}{n at most 15}}\label{lean}
+
+The values for $n\le 15$ have also been proved in Lean~4~\cite{deMouraUllrich2021} with the library
+Mathlib~\cite{Mathlib2020}.
+These are the definitions and the statement from the file \texttt{lean/Challenge.lean} of the repository, without its comments;
+$V$ stands for any type of vertices.
+\begin{lstlisting}
+structure Tournament (V : Type*) where
+  Beats : V → V → Prop
+  irrefl : ∀ x, ¬ Beats x x
+  total : ∀ x y, x ≠ y → (Beats x y ↔ ¬ Beats y x)
+
+def Tournament.IsTransitive (T : Tournament V) : Prop :=
+  ∀ x y z, T.Beats x y → T.Beats y z → T.Beats x z
+
+def Tournament.reversedArcs (T T' : Tournament V) : Set (V × V) :=
+  {a | T.Beats a.1 a.2 ∧ T'.Beats a.2 a.1}
+
+noncomputable def Tournament.slaterIndex (T : Tournament V) : ℕ :=
+  sInf {k | ∃ T' : Tournament V, T'.IsTransitive ∧ (T.reversedArcs T').ncard = k}
+
+theorem largest_slaterIndex (n : Fin 16) :
+    IsGreatest {k | ∃ T : Tournament (Fin n), T.slaterIndex = k}
+      (![0, 0, 0, 1, 1, 3, 4, 7, 8, 12, 15, 20, 22, 28, 31, 38] n)
+\end{lstlisting}
+The theorem says that for $n=0,\dots,15$ entry number $n$ of the list is the largest index of a tournament with $n$ vertices.
+
+The search for $n=14$ is evaluated by the kernel of Lean itself; neither the programs of the other sections nor code produced
+by the compiler of Lean is used.  The proof depends only on the three standard axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.  It was also accepted by the four other proof checkers that are distributed with
+Lean: Lean4Lean~\cite{Carneiro2024}, nanoda~\cite{Nanoda}, con-leche~\cite{ConLeche} and its port con-ron to
+Rust~\cite{ConRon}, which has its own arithmetic for large numbers.  (The last two were themselves written by AI, con-leche by
+Claude, under the supervision of J.~Breitner.)
+
+The lists of the isomorphism types with at most seven vertices are proved to be complete: for every type with $k\le 6$ vertices
+and each of its $2^k$ extensions by one vertex, $4055$ extensions in all, a stored permutation takes the extension to a member of
+the next list.  Two devices keep the search small.  A table with one value for every subset of $m$ vertices is stored as a single
+natural number with $2^m$ bytes, so that a step of the search consists of several hundred operations on large numbers, for which
+the kernel uses fast arithmetic.  And the following case analysis replaces most of the search.
+
+\begin{proposition}\label{short}
+Suppose that $T$ has $14$ vertices and $i(T)\ge 32$.  Then any seven low vertices of $T$ form an extremal tournament.
+Consequently $T$ has exactly seven low vertices, and $T[P]$ and $T[Q]$ are both extremal.
+\end{proposition}
+
+\begin{proof}
+For the first statement the search has to exclude the pairs with $i(T[P])\le 6$ and $i(T[P])+i(T[Q])\ge 11$.  There are
+$1749$ of them, and the version of the search used in Lean ends after about $7400$ partial tournaments without a result.  It
+places the vertices of $P$ in a fixed order, and instead of $f$ it uses the number of backward arcs of some ranking of each
+subset; such upper bounds for $f$ are enough to exclude a pair.
+
+The two extremal tournaments with seven vertices are regular.  Suppose there were a set $X$ of eight low vertices.  Then
+$T[X\sm\{z\}]$ is regular for every $z\in X$, so every other vertex $x\in X$ beats exactly three vertices of $X\sm\{z\}$.
+Hence $x$ beats four vertices of $X$ if it beats $z$, and three if it does not.  As $z$ was arbitrary, $x$ beats all or none of
+the seven other vertices of~$X$, a contradiction.
+
+So $T$ has at most seven low vertices.  The same holds for the reversed tournament, which has the same index.  As every vertex
+is low in exactly one of the two, each of them has exactly seven, and the first statement applies to both.
+\end{proof}
+
+Four pairs of halves remain, and the search excludes them after about $12{,}500$ partial tournaments.
+
+\section{Extremal tournaments and larger \texorpdfstring{$n$}{n}}\label{larger}
+
+\begin{proof}[Proof of Theorem~\ref{extremal}]
+For even $n\ge 6$ the search with $t=I(n)$ finds every extremal tournament or its reverse.  For odd $n\ge 5$ the extremal
+tournaments are the tournaments $S^+$ of Lemma~\ref{oddeven}(c).  A tournament with $n=3$ or $n=4$ is extremal if and only if it
+contains the cyclic triangle, and there are $1$ and $3$ such tournaments.
+\end{proof}
+
+\begin{table}[ht]
+\caption{The extremal tournaments up to isomorphism: their number, the scores that occur \textup{(}the score of a vertex is the
+number of vertices it beats\textup{)}, and the orders of the automorphism groups \textup{(}exponents are
+multiplicities\textup{)}.}\label{list}
+\small
+\begin{tabular}{@{}rrrll@{}}
+\toprule
+$n$ & $I(n)$ & number & scores & group orders\\
+\midrule
+ 8 &  8 & 66 & $3,4$ ($44$ of them); \ $2,3,4$ ($11$); \ $3,4,5$ ($11$) & $1^{59}\;3^{6}\;9$\\
+ 9 & 12 &  8 & $4$ & $1^3\;3^4\;81$\\
+10 & 15 &  1 & $4,5$ & $5$\\
+11 & 20 &  1 & $5$ & $55$\\
+12 & 22 & 10 & $5,6$ & $1^8\;3^2$\\
+13 & 28 &  2 & $6$ & $3^2$\\
+14 & 31 & 56 & $6,7$ & $1^{32}\;3^{20}\;7^2\;21^2$\\
+15 & 38 & 12 & $7$ & $3^6\;7^2\;9^2\;21^2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{list} describes the extremal tournaments; the lists for $3\le n\le 15$ are part of~\cite{Repository}.  For $n=14$
+the search with $t=31$ runs through $26{,}401{,}096$ partial tournaments in a minute.  Both doubly regular tournaments with $15$
+vertices are extremal, and $D_1(Q_7)$ is one of them.
+Of the two with $19$ vertices~\cite{McKayDigraphs} only $Q_{19}$ is extremal; the other one has index~$63$.
+
+\subsection*{Upper bounds for larger \texorpdfstring{$n$}{n}}  Let $h=\lfloor (n-1)/2\rfloor$ and $q=\lceil n/2\rceil$, and call a
+vertex \emph{low} again if at most $h$ vertices beat it.  A tournament $T$ with $n$ vertices or its reverse has at least $q$ low
+vertices.  Let $P$ be a set of low vertices of~$T$.  If $i(T)\ge t$, then by Lemma~\ref{split}
+\begin{equation}\label{need}
+  i(T[X])\ \ge\ t-I(n-k)-hk+\tbinom k2 \qquad\text{for all } X\subseteq P,\ k=|X|.
+\end{equation}
+So $I(n)<t$ if no tournament with $q$ vertices has this property, and here an upper bound may take the place of $I(n-k)$.
+We build the tournaments with property (\ref{need}) vertex by vertex, up to isomorphism.  For $n=24$ and $t=108$, for
+example, there are $45$, $211$, $663$, $621$, $10$, $1$ and $0$ of them with $6,\dots,12$ vertices, so $I(24)\le 107$.
+For $n=22$ and $t=89$ only $Q_{11}$ has the property among the tournaments with eleven vertices, and none with twelve.  So $T$
+has at most eleven low vertices.  The same holds for the reversed tournament, and as every vertex is low in exactly one of the
+two, each of them has exactly eleven.  Hence $T[P]$ and the reverse of $T[Q]$ are isomorphic to $Q_{11}$, which is isomorphic to
+its own reverse.  The search of Section~\ref{search} excludes this pair of halves, so $I(22)\le 88$.
+With Lemma~\ref{oddeven}(a) for odd~$n$, this gives the upper bounds in Table~\ref{large} (command \texttt{halves bounds}, about
+a minute, and again \texttt{check\_bounds.py}).
+The inequalities used before are of the same kind: Jung~\cite{Jung1970} takes one~$k$ and $i(T[X])\le I(k)$;
+Bermond~\cite{Bermond1972} uses that every tournament with eight vertices contains a transitive one with four (Stearns,
+see~\cite{ErdosMoser1964}); Hardouin Duparc~\cite{HardouinDuparc1975} that every tournament with ten vertices contains eight
+that span index at most~$7$.
+
+\begin{table}[ht]
+\caption{Bounds for $I(n)$, $20\le n\le 31$, and the upper bounds in the table of~\cite{CharonHudry2010}.  Bold numbers are
+new.}\label{large}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+$n$ & 20 & 21 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30 & 31\\
+\midrule
+lower bound & 67 & 77 & \textbf{84} & \textbf{95} & 100 & 112 & 122 & 135 & 140 & 154 & 165 & 180\\
+upper bound & \textbf{71} & \textbf{81} & \textbf{88} & \textbf{99} & \textbf{107} & \textbf{119} & \textbf{128} &
+\textbf{141} & \textbf{152} & \textbf{166} & \textbf{177} & \textbf{192}\\
+before & 73 & 83 & 91 & 102 & 110 & 122 & 137 & 150 & 161 & 174 & 181 & 196\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $n=26$ and $n=28$, Jung's inequality with the values and bounds known before already gives $132$ and~$155$, and hence, by
+Lemma~\ref{oddeven}(a), $145$ and $169$ for $n=27$ and $n=29$.
+The lower bounds for $n=20$, $21$, $24$, $25$, $28$ and $29$ were first reached by Gunananthan~\cite{Gunananthan2026}; those
+for $n=22$ and $n=23$ are from Table~\ref{doubled}.  For $n=27$ and $n=31$ they are the indices of $Q_{27}$ (over the field
+with $27$ elements) and $Q_{31}$, from which one vertex is deleted for $n=26$ and $n=30$; these four values are in the table
+of~\cite{CharonHudry2010}.
+
+The doubling $D_0$ also works for a nearly regular tournament $R$ if $x$ beats $x'$ for those $x$ that beat fewer vertices of
+$R$ than the others.  For the extremal tournament $R$ with ten vertices, $D_0(R)$ is again nearly regular and has index~$67$,
+and $D_0(R)^+$ has index~$77$, the best values known for $n=20$ and $n=21$.
+
+The first open value is $I(20)$.  To prove $I(20)\le 70$ with our method we would have to search $3.2\cdot 10^{9}$ pairs of
+tournaments with ten vertices, $127$ times as many as for $n=18$, and to decide whether $I(20)=67$ we would have to search
+$1.8\cdot 10^{12}$.
+
+\section*{Authorship and use of AI}
+
+The author chose the problem, directed the work and reviewed the paper, and takes full responsibility for its content.
+Under this direction, the AI system Claude developed the arguments, programs and formal proof, searched the literature and
+drafted the text.  The programs, data and formal proof are public~\cite{Repository}, so that the results can be checked
+independently.
+
+\bibliographystyle{plainurl}
+\bibliography{references}
+
+\end{document}

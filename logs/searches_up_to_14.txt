@@ -1,0 +1,77 @@
+$ ./halves search 6 5
+n = 6, index >= 5: 2 types of halves, 1 of them as Q, 1 pairs, 1 blocks
+all 1 pairs searched; partial tournaments by number of placed vertices: 0 0 0; together 0, at most 0 for one pair
+RESULT: no tournament with 6 vertices has index >= 5.  [0 s]
+tournaments written: 0
+processor time: 0.003 s   (elapsed: 0.003 s)
+
+$ ./halves search 8 9
+n = 8, index >= 9: 4 types of halves, 0 of them as Q, 0 pairs, 0 blocks
+all 0 pairs searched; partial tournaments by number of placed vertices: 0 0 0 0; together 0, at most 0 for one pair
+RESULT: no tournament with 8 vertices has index >= 9.  [0 s]
+tournaments written: 0
+processor time: 0.006 s   (elapsed: 0.003 s)
+
+$ ./halves search 10 16
+n = 10, index >= 16: 12 types of halves, 1 of them as Q, 1 pairs, 1 blocks
+all 1 pairs searched; partial tournaments by number of placed vertices: 0 0 0 0 0; together 0, at most 0 for one pair
+RESULT: no tournament with 10 vertices has index >= 16.  [0 s]
+tournaments written: 0
+processor time: 0.005 s   (elapsed: 0.003 s)
+
+$ ./halves search 12 23
+n = 12, index >= 23: 56 types of halves, 4 of them as Q, 16 pairs, 4 blocks
+all 16 pairs searched; partial tournaments by number of placed vertices: 48 0 0 0 0 0; together 48, at most 3 for one pair
+RESULT: no tournament with 12 vertices has index >= 23.  [0 s]
+tournaments written: 0
+processor time: 0.007 s   (elapsed: 0.004 s)
+
+$ ./halves search 14 32
+n = 14, index >= 32: 456 types of halves, 233 of them as Q, 2215 pairs, 233 blocks
+all 2215 pairs searched; partial tournaments by number of placed vertices: 9326 39935 26884 25894 33 0 0; together 102072, at most 5916 for one pair
+RESULT: no tournament with 14 vertices has index >= 32.  [0 s]
+tournaments written: 0
+processor time: 0.122 s   (elapsed: 0.039 s)
+
+$ ./halves search 6 4
+n = 6, index >= 4: 2 types of halves, 2 of them as Q, 3 pairs, 2 blocks
+all 3 pairs searched; partial tournaments by number of placed vertices: 7 12 12; together 31, at most 16 for one pair
+RESULT: 4 tournaments with 6 vertices and index >= 4 up to isomorphism (12 completions).  [0 s]
+tournaments written: 4
+processor time: 0.005 s   (elapsed: 0.003 s)
+
+$ ./halves search 8 8
+n = 8, index >= 8: 4 types of halves, 3 of them as Q, 9 pairs, 3 blocks
+all 9 pairs searched; partial tournaments by number of placed vertices: 17 44 122 199; together 382, at most 101 for one pair
+RESULT: 66 tournaments with 8 vertices and index >= 8 up to isomorphism (199 completions).  [0 s]
+tournaments written: 66
+processor time: 0.008 s   (elapsed: 0.004 s)
+
+$ ./halves search 10 15
+n = 10, index >= 15: 12 types of halves, 5 of them as Q, 9 pairs, 5 blocks
+all 9 pairs searched; partial tournaments by number of placed vertices: 14 25 5 5 5; together 54, at most 30 for one pair
+RESULT: 1 tournaments with 10 vertices and index >= 15 up to isomorphism (5 completions).  [0 s]
+tournaments written: 1
+processor time: 0.007 s   (elapsed: 0.003 s)
+
+$ ./halves search 12 22
+n = 12, index >= 22: 56 types of halves, 23 of them as Q, 168 pairs, 23 blocks
+all 168 pairs searched; partial tournaments by number of placed vertices: 857 2358 6968 5442 1751 18; together 17394, at most 1200 for one pair
+RESULT: 10 tournaments with 12 vertices and index >= 22 up to isomorphism (18 completions).  [0 s]
+tournaments written: 10
+processor time: 0.020 s   (elapsed: 0.007 s)
+
+$ ./halves search 10 13
+n = 10, index >= 13: 12 types of halves, 12 of them as Q, 87 pairs, 12 blocks
+all 87 pairs searched; partial tournaments by number of placed vertices: 432 3173 22391 125990 316224; together 468210, at most 35926 for one pair
+RESULT: 51859 tournaments with 10 vertices and index >= 13 up to isomorphism (316224 completions).  [1 s]
+tournaments written: 51859
+processor time: 2.329 s   (elapsed: 0.648 s)
+
+$ ./halves search 14 31
+n = 14, index >= 31: 456 types of halves, 374 of them as Q, 10058 pairs, 374 blocks
+all 10058 pairs searched; partial tournaments by number of placed vertices: 77546 702286 2989912 11779145 10047411 803104 1692; together 26401096, at most 645653 for one pair
+RESULT: 56 tournaments with 14 vertices and index >= 31 up to isomorphism (1692 completions).  [12 s]
+tournaments written: 56
+processor time: 49.075 s   (elapsed: 12.364 s)
+

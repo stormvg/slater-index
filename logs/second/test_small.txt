@@ -1,0 +1,181 @@
+n=6 target 5: 1 pairs, 0 partial tournaments, 0 completions in 0 classes, with reversals 0 classes
+   the complete list of types on 6 vertices has the same 0 classes
+n=6 target 4: 3 pairs, 18 partial tournaments, 12 completions in 4 classes, with reversals 4 classes
+   the complete list of types on 6 vertices has the same 4 classes
+n=6 target 3: 4 pairs, 58 partial tournaments, 95 completions in 18 classes, with reversals 23 classes
+   the complete list of types on 6 vertices has the same 23 classes
+n=6 target 2: 4 pairs, 86 partial tournaments, 167 completions in 34 classes, with reversals 45 classes
+   the complete list of types on 6 vertices has the same 45 classes
+n=6 target 1: 4 pairs, 94 partial tournaments, 183 completions in 42 classes, with reversals 55 classes
+   the complete list of types on 6 vertices has the same 55 classes
+n=8 target 9: 0 pairs, 0 partial tournaments, 0 completions in 0 classes, with reversals 0 classes
+   the complete list of types on 8 vertices has the same 0 classes
+n=8 target 8: 9 pairs, 172 partial tournaments, 199 completions in 55 classes, with reversals 66 classes
+   the complete list of types on 8 vertices has the same 66 classes
+n=8 target 7: 15 pairs, 1306 partial tournaments, 3367 completions in 565 classes, with reversals 756 classes
+   the complete list of types on 8 vertices has the same 756 classes
+n=8 target 6: 16 pairs, 3412 partial tournaments, 11490 completions in 1874 classes, with reversals 2553 classes
+   the complete list of types on 8 vertices has the same 2553 classes
+n=8 target 5: 16 pairs, 5488 partial tournaments, 20591 completions in 3455 classes, with reversals 4694 classes
+   the complete list of types on 8 vertices has the same 4694 classes
+n=8 target 4: 16 pairs, 6719 partial tournaments, 26031 completions in 4529 classes, with reversals 6123 classes
+   the complete list of types on 8 vertices has the same 6123 classes
+n=8 target 3: 16 pairs, 7161 partial tournaments, 27849 completions in 4973 classes, with reversals 6707 classes
+   the complete list of types on 8 vertices has the same 6707 classes
+n=8 target 2: 16 pairs, 7282 partial tournaments, 28191 completions in 5091 classes, with reversals 6858 classes
+   the complete list of types on 8 vertices has the same 6858 classes
+n=8 target 1: 16 pairs, 7309 partial tournaments, 28223 completions in 5109 classes, with reversals 6879 classes
+   the complete list of types on 8 vertices has the same 6879 classes
+n=6 target 4: 3 pairs, 18 partial tournaments, 12 completions in 4 classes, with reversals 4 classes
+   a,14,21,16,25,b index 4 group 3 losses [2, 2, 2, 3, 3, 3]
+   a,14,21,26,d,13 index 4 group 3 losses [2, 2, 2, 3, 3, 3]
+   12,c,9,31,26,7 index 4 group 1 losses [2, 2, 2, 3, 3, 3]
+   18,21,3,26,e,15 index 4 group 1 losses [2, 2, 2, 3, 3, 3]
+   classes: 4 (expected 4)
+n=6 target 5: 1 pairs, 0 partial tournaments, 0 completions in 0 classes, with reversals 0 classes
+n=8 target 8: 9 pairs, 172 partial tournaments, 199 completions in 55 classes, with reversals 66 classes
+   6,38,c2,95,65,4d,8b,33 index 8 group 1 losses [2, 3, 3, 4, 4, 4, 4, 4]
+   a,34,51,66,a9,c5,93,f index 8 group 1 losses [2, 3, 3, 4, 4, 4, 4, 4]
+   a,34,51,66,c9,95,a3,f index 8 group 1 losses [2, 3, 3, 4, 4, 4, 4, 4]
+   a,34,51,96,e1,4d,8b,27 index 8 group 1 losses [2, 3, 3, 4, 4, 4, 4, 4]
+   a,34,51,96,e1,8d,2b,47 index 8 group 1 losses [2, 3, 3, 4, 4, 4, 4, 4]
+   a,34,51,a6,69,c5,8b,17 index 8 group 1 losses [2, 3, 3, 4, 4, 4, 4, 4]
+   a,34,51,a6,c9,95,2b,47 index 8 group 1 losses [2, 3, 3, 4, 4, 4, 4, 4]
+   a,34,51,c6,69,8d,a3,17 index 8 group 1 losses [2, 3, 3, 4, 4, 4, 4, 4]
+   a,34,51,c6,a9,4d,93,27 index 8 group 1 losses [2, 3, 3, 4, 4, 4, 4, 4]
+   a,34,c1,56,65,8d,a3,1b index 8 group 1 losses [2, 3, 3, 4, 4, 4, 4, 4]
+   a,34,c1,56,a5,4d,93,2b index 8 group 1 losses [2, 3, 3, 4, 4, 4, 4, 4]
+   32,54,61,7,ac,ca,99,f index 8 group 3 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   32,54,61,7,cc,9a,a9,f index 8 group 3 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   32,54,91,7,e8,4e,8d,2b index 8 group 3 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   32,54,91,7,e8,8e,2d,4b index 8 group 3 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,51,1a,83,e8,4e,8d,27 index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,51,1a,83,e8,8e,2d,47 index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,51,2a,43,ac,ca,95,f index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,51,2a,43,cc,9a,a5,f index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,51,2a,83,6c,ca,8d,17 index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,51,2a,83,ac,ca,1d,47 index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,51,2a,83,cc,5a,8d,27 index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,51,2a,83,cc,9a,2d,47 index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,51,4a,23,ac,c6,99,f index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,51,4a,23,cc,96,a9,f index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,51,8a,23,ac,c6,1d,4b index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,51,8a,23,cc,96,2d,4b index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,c1,1a,13,e2,4e,8d,2d index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,c1,1a,23,ca,56,8d,2d index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   34,c1,2a,13,c6,5a,8d,2d index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   4c,51,32,26,29,c3,9c,1f index 8 group 1 losses [3, 3, 3, 3, 3, 4, 4, 5]
+   54,31,2a,83,6c,c9,8e,17 index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   54,31,2a,83,ac,c9,1e,47 index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   54,31,2a,83,cc,59,8e,27 index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   54,31,2a,83,cc,99,2e,47 index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   54,31,8a,23,ac,c5,1e,4b index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   54,31,8a,23,cc,95,2e,4b index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   54,91,2a,23,6c,c3,8e,1d index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   54,a1,1a,23,ca,55,8e,2d index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   54,a1,2a,13,c6,59,8e,2d index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   54,a1,32,7,ca,59,8e,2d index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   62,8c,31,45,b,9a,36,5d index 8 group 1 losses [3, 3, 3, 3, 3, 4, 4, 5]
+   62,8c,51,25,b,96,3a,5d index 8 group 1 losses [3, 3, 3, 3, 3, 4, 4, 5]
+   64,89,2a,51,7,9a,36,5d index 8 group 1 losses [3, 3, 3, 3, 3, 4, 4, 5]
+   64,89,4a,31,7,96,3a,5d index 8 group 1 losses [3, 3, 3, 3, 3, 4, 4, 5]
+   64,91,1a,23,c9,56,8e,2d index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   64,91,2a,13,c5,5a,8e,2d index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   64,91,2a,43,d,9a,36,5d index 8 group 1 losses [3, 3, 3, 3, 3, 4, 4, 5]
+   64,91,32,7,c9,5a,8e,2d index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   64,91,4a,23,d,96,3a,5d index 8 group 1 losses [3, 3, 3, 3, 3, 4, 4, 5]
+   70,15,29,43,ac,ca,96,f index 8 group 3 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   70,15,29,43,cc,9a,a6,f index 8 group 3 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   70,85,19,23,ca,96,2e,4d index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   70,85,29,13,c6,9a,2e,4d index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   70,85,29,43,e,9a,36,5d index 8 group 1 losses [3, 3, 3, 3, 3, 4, 4, 5]
+   70,85,49,23,e,96,3a,5d index 8 group 1 losses [3, 3, 3, 3, 3, 4, 4, 5]
+   86,4c,38,51,23,8b,35,5e index 8 group 1 losses [3, 3, 3, 3, 3, 4, 4, 5]
+   86,58,32,45,29,8b,35,5e index 8 group 1 losses [3, 3, 3, 3, 3, 4, 4, 5]
+   94,51,2a,23,6c,c3,8d,1e index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   94,61,1a,23,ca,55,8d,2e index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   94,61,2a,13,c6,59,8d,2e index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   94,61,32,7,ca,59,8d,2e index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   a4,51,1a,23,c9,56,8d,2e index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   a4,51,32,7,c9,5a,8d,2e index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   d0,29,23,15,66,c9,8e,1e index 8 group 1 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   e0,15,19,13,e1,4e,8e,2e index 8 group 9 losses [3, 3, 3, 3, 4, 4, 4, 4]
+   classes: 66 (expected 66)
+n=8 target 9: 0 pairs, 0 partial tournaments, 0 completions in 0 classes, with reversals 0 classes
+n=10 target 15: 9 pairs, 47 partial tournaments, 5 completions in 1 classes, with reversals 1 classes
+   66,b8,30a,151,285,25c,196,12d,233,cb index 15 group 5 losses [4, 4, 4, 4, 4, 5, 5, 5, 5, 5]
+   classes: 1 (expected 1)
+n=10 target 16: 1 pairs, 0 partial tournaments, 0 completions in 0 classes, with reversals 0 classes
+n=12 target 22: 168 pairs, 9459 partial tournaments, 18 completions in 10 classes, with reversals 10 classes
+   1d8,4e1,a43,616,1a6,30d,738,a6c,c8e,d13,8b5,7b index 22 group 1 losses [5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6]
+   1e2,2d4,649,d03,88d,11e,5b8,b2c,e16,879,2b3,467 index 22 group 1 losses [5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6]
+   1e2,2d4,649,d03,88d,11e,b38,56c,e16,4b9,873,2a7 index 22 group 1 losses [5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6]
+   4d8,1e1,a43,626,18e,315,738,a6c,c8d,d13,8b6,7b index 22 group 1 losses [5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6]
+   64a,a94,d21,156,e5,18b,ca6,70d,a53,47c,93a,2b9 index 22 group 3 losses [5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6]
+   64a,a94,d21,166,cd,193,ca6,70d,a53,87c,33a,4b9 index 22 group 3 losses [5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6]
+   668,8d1,383,516,925,ce,c9c,719,c63,17a,a36,2ad index 22 group 1 losses [5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6]
+   c4a,2d4,389,172,4a5,907,e34,a69,4d3,539,8ae,31e index 22 group 1 losses [5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6]
+   c4c,691,2e2,916,165,18b,b2a,a59,c87,539,fc,636 index 22 group 1 losses [5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6]
+   e12,34c,4c9,1b1,e6,907,b29,c63,695,8bc,27a,51e index 22 group 1 losses [5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6]
+   classes: 10 (expected 10)
+n=12 target 23: 16 pairs, 0 partial tournaments, 0 completions in 0 classes, with reversals 0 classes
+n=14 target 31: 10058 pairs, 13316827 partial tournaments, 1692 completions in 56 classes, with reversals 56 classes
+   38e,5f0,e32,30c6,2c49,3219,1925,1674,28bc,195a,2369,14ab,2517,ac7 index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,5f0,1a32,2c46,1649,2899,3125,195c,263c,30ea,ae5,2353,d2b,1497 index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,5f0,1a32,2c46,18c9,2619,3125,166c,28bc,315a,b55,22e3,d2b,1497 index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,5f0,1c32,2a16,22e1,3849,150d,e6c,30bc,3166,b39,1353,249b,cc7 index 31 group 7 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,af0,1532,2c46,2629,1949,3095,1c3c,14da,21ec,3263,755,2a1b,9a7 index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,1a62,2629,2945,3093,313c,2a5a,24e6,9e9,12d5,733,1c0f index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,1a62,2629,2945,3093,313c,2a5a,24e6,11e9,6d5,b33,1c0f index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,1a62,2629,2945,3093,323c,28da,2566,11e9,6d5,b33,1c0f index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,1a62,2629,30c5,2913,2a5c,30ba,2566,9e9,1335,6d3,1c0f index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,1a62,2649,2915,30a3,323c,28da,2566,9e9,12d5,733,1c0f index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,1a62,2929,30c5,2613,2a5c,24ea,3136,12b9,765,9d3,1c0f index 31 group 21 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,1a62,30a9,2645,2913,296c,263a,30d6,ad9,1335,5e3,1c0f index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,1a62,30a9,2645,2913,2a6c,24ba,3156,12d9,735,9e3,1c0f index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,1a62,30c9,2615,2923,266c,30ba,2956,b59,11b5,6e3,1c0f index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,1a62,3129,24c5,2a13,295c,266a,30b6,ad9,1335,5e3,1c0f index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,2662,1a29,2945,3093,313c,2a5a,18e6,3f1,24cd,d2b,1617 index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,2662,1a29,2945,3093,323c,28da,1966,3f1,14cd,252b,e17 index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,2662,1a49,2915,30a3,323c,28da,1966,3f1,14cd,252b,e17 index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,2662,1a49,2915,30a3,323c,28da,1966,3f1,24cd,d2b,1617 index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,2662,28a9,3245,1913,1a6c,30ba,2956,3f1,152d,261b,cc7 index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,2662,2949,3095,1a23,1a5c,30ea,2936,3f1,252d,e1b,14c7 index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,2662,30a9,1a45,2913,196c,323a,28d6,3f1,251d,e4b,14a7 index 31 group 3 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cb4,1558,2662,30a9,1a45,2913,296c,1a3a,30d6,3f1,261d,ccb,1527 index 31 group 21 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   38e,cf0,1332,2c16,3161,6c9,380d,155c,2a6a,30da,b55,22b5,d2b,14a7 index 31 group 7 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   786,9f0,324a,1c13,30a5,290d,639,1c6c,24dc,11ba,2a36,1355,2563,acb index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   786,cd8,312a,1351,18a5,2a0b,2435,166c,22f2,3856,b3c,21cd,d63,149b index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   786,1c4c,21b8,ad1,1923,320b,2435,1572,266a,28d6,1a3c,11e5,234d,c9b index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   786,21b8,1a1a,ae1,1549,2c15,3027,1974,266c,14f2,28ce,2353,d2b,129d index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   786,21d8,18b2,1a45,1329,2c0b,2435,e78,14ec,2966,321e,1553,22e3,99d index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   7a4,1989,21d2,3845,260b,a1e,1433,3278,cf8,154e,28ae,12d5,2535,b63 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   7a4,1989,2a4a,30d1,2507,c1e,1233,1974,346c,21ba,12ce,759,2a35,ce3 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   7c2,189c,2949,1331,22a5,1c07,243a,d6c,1a72,30e6,231e,1659,24d5,9ab index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   b34,e49,152a,21e1,288e,12d2,1495,2707,2c72,315c,3239,6ec,99b,1867 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   e26,134c,14b8,2331,24c3,9d2,98d,3a0b,1695,3874,22ea,251e,c79,1167 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   e26,18e8,151a,2331,24c3,3d4,98d,360d,1a93,3856,236a,24bc,c79,1167 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   f06,9e8,12b2,22c5,340b,599,1835,3951,165c,24f2,18ce,233c,2a2b,567 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   f06,11cc,ab8,5e1,320b,2493,1835,3951,2674,28ea,12d6,153a,232d,c4f index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   f06,11cc,1638,22d1,3823,58b,8b5,3315,2c5c,2572,18da,22ae,b69,1467 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   2386,5e8,189a,1651,3823,d0d,2b5,2e38,30dc,1536,2955,134b,24e3,a6e index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   2386,11d8,1a2a,761,2c0d,c93,10b5,171c,2a74,3472,1947,22cb,2939,4ee index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   2386,191c,6b8,1561,28c9,e13,10a7,3c2a,24f4,11da,3253,74d,2935,a6e index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   23c2,191c,1561,2a25,68d,c93,10ba,350e,2c78,9e6,1a4b,30d5,2339,676 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   2706,3d8,1932,18c5,3229,c8b,4b5,2b15,2c78,156c,309e,1653,21e3,a6e index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   2706,9f0,309a,1a43,3a9,c8d,1435,3549,386c,11e6,b1e,22d5,2c33,67a index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   2706,191c,3b8,2a61,14c9,c93,10a7,330b,3478,d72,28ce,21d5,e2d,1276 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   2706,1a1c,21b8,b61,14c9,c93,10a7,330b,3872,1574,9ce,22d5,2c2d,67a index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   2706,21d8,1a32,18c5,1329,c8b,4b5,2b15,386c,d6a,119e,3453,22e3,67c index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   270c,19a1,6b2,1a16,2c43,10d9,18f,3619,28bc,3172,b6a,22e5,d55,146e index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   270c,19a1,22b2,1c16,e43,10d9,18f,3619,abc,386a,1366,24e5,2955,57a index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   291a,1634,1a61,22c6,5ac,cc9,1193,f07,342e,2571,384d,135a,22b9,8f6 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   2932,131c,e51,30c5,5e8,c8e,12a3,2707,2a6c,3439,194b,22da,9b5,1476 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   2932,134c,1619,30e1,5aa,ac6,c95,2707,2a6c,2c59,192b,309e,3f1,1476 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   311a,e4c,d31,21e4,6aa,18c3,1295,2707,2a72,382d,1369,24d9,99e,1476 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   3134,2a49,d1a,14d1,3e2,128e,ca5,2707,346a,194d,1a33,21b9,28d6,67c index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   3286,c9c,11b8,24e1,b49,713,927,1e70,388b,154e,3155,262d,287a,2f6 index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   3286,11d8,cb2,d45,28a9,70b,335,1e68,3495,191e,2a53,3163,247c,2ee index 31 group 1 losses [6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7]
+   classes: 56 (expected 56)
+n=14 target 32: 2215 pairs, 46320 partial tournaments, 0 completions in 0 classes, with reversals 0 classes
+time 13.9 s

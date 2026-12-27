@@ -1,0 +1,14 @@
+$ ./halves bounds
+I(20) <= 71   types with 1, 2, ... vertices for t = 72: 1 1 2 3 3 1 1 0
+I(21) <= 81
+I(22) <= 88   types with 1, 2, ... vertices for t = 89: 1 1 2 4 12 23 35 16 3 1 1 0; pairs of halves: 1, partial tournaments: 275111
+I(23) <= 99
+I(24) <= 107   types with 1, 2, ... vertices for t = 108: 1 1 2 4 12 45 211 663 621 10 1 0
+I(25) <= 119
+I(26) <= 128   types with 1, 2, ... vertices for t = 129: 1 1 2 4 12 55 408 2535 13581 27088 2696 0
+I(27) <= 141
+I(28) <= 152   types with 1, 2, ... vertices for t = 153: 1 1 2 4 12 45 211 1071 4173 5893 560 0
+I(29) <= 166
+I(30) <= 177   types with 1, 2, ... vertices for t = 178: 1 1 2 4 12 45 211 1071 4173 6857 1673 4 0
+I(31) <= 192
+processor time: 40.415 s   (elapsed: 16.545 s)

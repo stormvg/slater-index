@@ -1,0 +1,4 @@
+$ python3 programs/check14.py
+456 types of tournaments with 7 vertices, 2215 pairs (P, Q), 102920 partial tournaments
+RESULT: no tournaments with 14 vertices and Slater index >= 32
+processor time: 22.454 s   (elapsed: 22.583 s)

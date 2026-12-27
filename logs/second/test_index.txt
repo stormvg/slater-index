@@ -1,0 +1,9 @@
+n=1: all 1 labelled tournaments, all 5 routines agree, largest index 0
+n=2: all 2 labelled tournaments, all 5 routines agree, largest index 0
+n=3: all 8 labelled tournaments, all 5 routines agree, largest index 1
+n=4: all 64 labelled tournaments, all 5 routines agree, largest index 1
+n=5: all 1024 labelled tournaments, all 5 routines agree, largest index 3
+n=6: all 32768 labelled tournaments, all 5 routines agree, largest index 4
+n=7: 20000 random tournaments, all routines agree
+n=8: 3000 random tournaments, all routines agree
+time 7.0 s

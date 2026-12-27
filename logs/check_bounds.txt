@@ -1,0 +1,25 @@
+$ python3 programs/check_bounds.py 20
+n = 20, t = 72: tournaments with (*) and 1, 2, ... vertices: 1 1 2 3 3 1 1
+RESULT: I(20) <= 71, I(21) <= 71 + 10 = 81
+processor time: 0.063 s   (elapsed: 0.144 s)
+$ python3 programs/check_bounds.py 22
+n = 22, t = 89: tournaments with (*) and 1, 2, ... vertices: 1 1 2 4 12 23 35 16 3 1 1
+    both halves are Q(11): 275111 partial tournaments, 0 with index >= 89
+RESULT: I(22) <= 88, I(23) <= 88 + 11 = 99
+processor time: 550.935 s   (elapsed: 712.583 s)
+$ python3 programs/check_bounds.py 24
+n = 24, t = 108: tournaments with (*) and 1, 2, ... vertices: 1 1 2 4 12 45 211 663 621 10 1
+RESULT: I(24) <= 107, I(25) <= 107 + 12 = 119
+processor time: 2.779 s   (elapsed: 7.595 s)
+$ python3 programs/check_bounds.py 26
+n = 26, t = 129: tournaments with (*) and 1, 2, ... vertices: 1 1 2 4 12 55 408 2535 13581 27088 2696
+RESULT: I(26) <= 128, I(27) <= 128 + 13 = 141
+processor time: 368.264 s   (elapsed: 526.512 s)
+$ python3 programs/check_bounds.py 28
+n = 28, t = 153: tournaments with (*) and 1, 2, ... vertices: 1 1 2 4 12 45 211 1071 4173 5893 560
+RESULT: I(28) <= 152, I(29) <= 152 + 14 = 166
+processor time: 68.557 s   (elapsed: 142.803 s)
+$ python3 programs/check_bounds.py 30
+n = 30, t = 178: tournaments with (*) and 1, 2, ... vertices: 1 1 2 4 12 45 211 1071 4173 6857 1673 4
+RESULT: I(30) <= 177, I(31) <= 177 + 15 = 192
+processor time: 88.843 s   (elapsed: 185.524 s)

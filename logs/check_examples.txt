@@ -1,0 +1,19 @@
+$ python3 programs/check_examples.py
+D(3), first 6 vertices: index 4
+D(3), first 7 vertices: index 7
+D(3), first 8 vertices: index 8
+D(3), first 9 vertices: index 12
+D(7), first 14 vertices: index 31
+D(7), first 15 vertices: index 38
+D(7), first 16 vertices: index 41
+D(7), first 17 vertices: index 49
+D(11), first 22 vertices: index 84
+D(11), first 23 vertices: index 95
+D(11), first 24 vertices: index 100
+D(11), first 25 vertices: index 112
+Q(19), first 18 vertices: index 55
+Q(19), first 19 vertices: index 64
+Q(23), first 22 vertices: index 81
+Q(23), first 23 vertices: index 92
+RESULT: I(14), ..., I(19) are at least 31, 38, 41, 49, 55, 64; I(22), ..., I(25) are at least 84, 95, 100, 112
+processor time: 83.747 s   (elapsed: 84.280 s)

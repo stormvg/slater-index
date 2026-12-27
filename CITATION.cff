@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the paper; for the programs, the data or the formal proof also this repository."
+title: "Programs, data and a formal proof for the largest Slater index"
+type: software
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/stormvg/slater-index"
+authors:
+  - family-names: "Storm van's Gravesande"
+    given-names: "Anton"
+    orcid: "https://orcid.org/0009-0001-3953-4662"
+keywords:
+  - tournament
+  - Slater index
+  - feedback arc set
+  - linear ordering problem
+  - OEIS A003141
+preferred-citation:
+  type: article
+  title: "The largest Slater index of tournaments with up to 19 vertices"
+  year: 2026
+  authors:
+    - family-names: "Storm van's Gravesande"
+      given-names: "Anton"
+      orcid: "https://orcid.org/0009-0001-3953-4662"

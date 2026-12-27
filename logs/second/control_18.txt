@@ -1,0 +1,4 @@
+$ ./control 18 55 25 1 2 9
+n=18: 104487 steps, 426 starts, best index reached by start {33: 3, 34: 6, 35: 45, 36: 166, 53: 54, 54: 72, 55: 80}
+1 classes with index at least 55
+1e1e,67a8,18ae2,f074,32546,19591,25923,34259,2a88d,28d78,159cc,330ba,2c396,216e5,12b35,6cd3,b34b,1c42f index 55: found again among 9 completions of its pair (i(P), i(Q)) = (11, 11), 149832 partial tournaments, 0.7 s

@@ -1,0 +1,29 @@
+$ ./layers14 4
+n = 2: 1 tournaments, largest index 0 (attained by 1)
+n = 3: 2 tournaments, largest index 1 (attained by 1)
+n = 4: 4 tournaments, largest index 1 (attained by 3)
+n = 5: 12 tournaments, largest index 3 (attained by 1)
+n = 6: 56 tournaments, largest index 4 (attained by 4)
+n = 7: 456 tournaments, largest index 7 (attained by 2)
+n = 8: 6880 tournaments, largest index 8 (attained by 66)
+n = 9: 191536 tournaments, largest index 12 (attained by 8)
+n = 10: 191536 bases, 98066432 extensions tested, 4910268 have index >= 12, forming 489364 classes   [5 s]
+    bases by largest index of an extension:        4:1 5:28 6:295 7:1765 8:7147 9:20305 10:40263 11:54241 12:46150 13:19887 14:1453 15:1
+    surviving classes, not regular, by index:      12:437505 13:51231 14:627 15:1
+n = 11: 489364 bases, 501108736 extensions tested, 43803075 have index >= 16, forming 4788436 classes   [69 s]
+    bases by largest index of an extension:        14:10 15:442 16:98989 17:365121 18:24222 19:579 20:1
+    surviving classes, not regular, by index:      16:4536677 17:247620 18:2931 19:1
+    surviving classes, regular, by index:          17:301 18:850 19:55 20:1
+n = 12: 4788436 bases, 9806716928 extensions tested, 12411480 have index >= 21, forming 1034330 classes   [183 s]
+    bases by largest index of an extension:        18:2 19:37114 20:2936039 21:1815229 22:52
+    surviving classes, not regular, by index:      21:1034320 22:10
+n = 13: 1034330 bases, 4236615680 extensions tested, 18290402 have index >= 26, forming 5467744 classes   [355 s]
+    bases by largest index of an extension:        25:461 26:192457 27:841402 28:10
+    surviving classes, not regular, by index:      26:5402906 27:52
+    surviving classes, regular, by index:          27:64784 28:2
+n = 14: 5467744 bases, 44791758848 extensions tested, 0 have index >= 32, forming 0 classes   [542 s]
+    bases by largest index of an extension:        29:1832570 30:3635172 31:2
+    surviving classes, not regular, by index:     
+RESULT: no tournament on 14 vertices has Slater index >= 32.
+largest memory: 0.36 GB
+processor time: 1461.149 s   (elapsed: 541.713 s)

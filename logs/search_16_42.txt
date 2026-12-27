@@ -1,0 +1,5 @@
+$ ./halves search 16 42 4 search_16_42.log
+n = 16, index >= 42: 6880 types of halves, 2553 of them as Q, 808740 pairs, 2553 blocks
+all 808740 pairs searched; partial tournaments by number of placed vertices: 10197391 79468354 497257096 1211043691 1351111304 49743163 48557 0; together 3198869556, at most 1023620 for one pair
+RESULT: no tournament with 16 vertices has index >= 42.  [8045 s]
+processor time: 11,260 s, measured during the run (other programs were running at the same time)

@@ -1,0 +1,6 @@
+$ ./slater2 recheck <the log of the first 577 blocks> 2 10
+# n=16 target=42 Q-types=2553 block-size=1 blocks=2553 pairs=808740
+58 of the 577 finished blocks are repeated
+50 blocks done
+all counts are the same
+time 370.8 s

@@ -1,0 +1,4 @@
+$ ./control 16 41 3 1 1 3
+n=16: 69272 steps, 289 starts, best index reached by start {38: 1, 39: 8, 40: 208, 41: 72}
+277 classes with index at least 41
+e170,3615,5a29,9c43,474c,8b1a,2d26,7f,f08e,35c9,99a5,5393,e0f1,4cbc,86ea,2ad6 index 41: found again among 7980 completions of its pair (i(P), i(Q)) = (7, 8), 6283064 partial tournaments, 58.3 s

@@ -1,0 +1,8 @@
+n=8 target 7: 1600 pairs, 142557 partial tournaments; decisions repeated exactly: 5286 at the start, [9071, 29313, 104173, 0, 0, 0, 0, 0, 0] later, all equal
+n=10 target 14: 1600 pairs, 289344 partial tournaments; decisions repeated exactly: 3955 at the start, [8886, 30695, 74732, 181261, 0, 0, 0, 0, 0] later, all equal
+n=12 target 22: 1200 pairs, 72550 partial tournaments; decisions repeated exactly: 161 at the start, [761, 1774, 4053, 1878, 321, 0, 0, 0, 0] later, all equal
+n=14 target 32: 1200 pairs, 38259 partial tournaments; decisions repeated exactly: 130 at the start, [398, 1458, 742, 146, 1, 0, 0, 0, 0] later, all equal
+n=14 target 31: 300 pairs, 380702 partial tournaments; decisions repeated exactly: 3 at the start, [14, 59, 241, 673, 386, 19, 0, 0, 0] later, all equal
+n=16 target 42: 200 pairs, 163844 partial tournaments; decisions repeated exactly: 3 at the start, [26, 110, 483, 653, 549, 6, 0, 0, 0] later, all equal
+n=18 target 56: 1600 pairs, 146693 partial tournaments; decisions repeated exactly: 40 at the start, [164, 962, 795, 202, 0, 0, 0, 0, 0] later, all equal
+time 213.8 s

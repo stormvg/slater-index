@@ -1,0 +1,80 @@
+# n=14 target=31 Q-types=374 block-size=7 blocks=54 pairs=10058
+blocks finished before: 0
+50 of 54 blocks, 14 s
+== lists/run.log ==
+# n=14 target=31 Q-types=374 block-size=7 blocks=54 pairs=10058
+all blocks finished and all admissible pairs treated: true
+pairs of halves: 10058
+pairs with a gap vector: 40585, of these with a possible row for every vertex: 20641
+rows tried, by number of vertices of P placed before: [134191, 799861, 2439312, 6548573, 4528003, 330157, 1692, 0, 0, 0]
+partial tournaments tested: [127306, 746027, 2238916, 6173128, 3774824, 256626, 0, 0, 0, 0], together 13316827
+partial tournaments that passed: [127306, 603926, 1971751, 2872773, 299182, 1692, 1692, 0, 0, 0]
+completions with index at least 31 found: 1692
+time 14.0 s
+== lists/run.log ==
+# n=14 target=31 Q-types=374 block-size=7 blocks=54 pairs=10058
+all blocks finished and all admissible pairs treated: true
+pairs of halves: 10058
+pairs with a gap vector: 40585, of these with a possible row for every vertex: 20641
+rows tried, by number of vertices of P placed before: [134191, 799861, 2439312, 6548573, 4528003, 330157, 1692, 0, 0, 0]
+partial tournaments tested: [127306, 746027, 2238916, 6173128, 3774824, 256626, 0, 0, 0, 0], together 13316827
+partial tournaments that passed: [127306, 603926, 1971751, 2872773, 299182, 1692, 1692, 0, 0, 0]
+completions with index at least 31 found: 1692
+classes found: 56, with reversals: 56
+   38e,5f0,e32,30c6,2c49,3219,1925,1674,28bc,195a,2369,14ab,2517,ac7 index 31 group 3
+   38e,5f0,1a32,2c46,1649,2899,3125,195c,263c,30ea,ae5,2353,d2b,1497 index 31 group 3
+   38e,5f0,1a32,2c46,18c9,2619,3125,166c,28bc,315a,b55,22e3,d2b,1497 index 31 group 3
+   38e,5f0,1c32,2a16,22e1,3849,150d,e6c,30bc,3166,b39,1353,249b,cc7 index 31 group 7
+   38e,af0,1532,2c46,2629,1949,3095,1c3c,14da,21ec,3263,755,2a1b,9a7 index 31 group 3
+   38e,cb4,1558,1a62,2629,2945,3093,313c,2a5a,24e6,9e9,12d5,733,1c0f index 31 group 3
+   38e,cb4,1558,1a62,2629,2945,3093,313c,2a5a,24e6,11e9,6d5,b33,1c0f index 31 group 3
+   38e,cb4,1558,1a62,2629,2945,3093,323c,28da,2566,11e9,6d5,b33,1c0f index 31 group 3
+   38e,cb4,1558,1a62,2629,30c5,2913,2a5c,30ba,2566,9e9,1335,6d3,1c0f index 31 group 3
+   38e,cb4,1558,1a62,2649,2915,30a3,323c,28da,2566,9e9,12d5,733,1c0f index 31 group 3
+   38e,cb4,1558,1a62,2929,30c5,2613,2a5c,24ea,3136,12b9,765,9d3,1c0f index 31 group 21
+   38e,cb4,1558,1a62,30a9,2645,2913,296c,263a,30d6,ad9,1335,5e3,1c0f index 31 group 3
+   38e,cb4,1558,1a62,30a9,2645,2913,2a6c,24ba,3156,12d9,735,9e3,1c0f index 31 group 3
+   38e,cb4,1558,1a62,30c9,2615,2923,266c,30ba,2956,b59,11b5,6e3,1c0f index 31 group 3
+   38e,cb4,1558,1a62,3129,24c5,2a13,295c,266a,30b6,ad9,1335,5e3,1c0f index 31 group 3
+   38e,cb4,1558,2662,1a29,2945,3093,313c,2a5a,18e6,3f1,24cd,d2b,1617 index 31 group 3
+   38e,cb4,1558,2662,1a29,2945,3093,323c,28da,1966,3f1,14cd,252b,e17 index 31 group 3
+   38e,cb4,1558,2662,1a49,2915,30a3,323c,28da,1966,3f1,14cd,252b,e17 index 31 group 3
+   38e,cb4,1558,2662,1a49,2915,30a3,323c,28da,1966,3f1,24cd,d2b,1617 index 31 group 3
+   38e,cb4,1558,2662,28a9,3245,1913,1a6c,30ba,2956,3f1,152d,261b,cc7 index 31 group 3
+   38e,cb4,1558,2662,2949,3095,1a23,1a5c,30ea,2936,3f1,252d,e1b,14c7 index 31 group 3
+   38e,cb4,1558,2662,30a9,1a45,2913,196c,323a,28d6,3f1,251d,e4b,14a7 index 31 group 3
+   38e,cb4,1558,2662,30a9,1a45,2913,296c,1a3a,30d6,3f1,261d,ccb,1527 index 31 group 21
+   38e,cf0,1332,2c16,3161,6c9,380d,155c,2a6a,30da,b55,22b5,d2b,14a7 index 31 group 7
+   786,9f0,324a,1c13,30a5,290d,639,1c6c,24dc,11ba,2a36,1355,2563,acb index 31 group 1
+   786,cd8,312a,1351,18a5,2a0b,2435,166c,22f2,3856,b3c,21cd,d63,149b index 31 group 1
+   786,1c4c,21b8,ad1,1923,320b,2435,1572,266a,28d6,1a3c,11e5,234d,c9b index 31 group 1
+   786,21b8,1a1a,ae1,1549,2c15,3027,1974,266c,14f2,28ce,2353,d2b,129d index 31 group 1
+   786,21d8,18b2,1a45,1329,2c0b,2435,e78,14ec,2966,321e,1553,22e3,99d index 31 group 1
+   7a4,1989,21d2,3845,260b,a1e,1433,3278,cf8,154e,28ae,12d5,2535,b63 index 31 group 1
+   7a4,1989,2a4a,30d1,2507,c1e,1233,1974,346c,21ba,12ce,759,2a35,ce3 index 31 group 1
+   7c2,189c,2949,1331,22a5,1c07,243a,d6c,1a72,30e6,231e,1659,24d5,9ab index 31 group 1
+   b34,e49,152a,21e1,288e,12d2,1495,2707,2c72,315c,3239,6ec,99b,1867 index 31 group 1
+   e26,134c,14b8,2331,24c3,9d2,98d,3a0b,1695,3874,22ea,251e,c79,1167 index 31 group 1
+   e26,18e8,151a,2331,24c3,3d4,98d,360d,1a93,3856,236a,24bc,c79,1167 index 31 group 1
+   f06,9e8,12b2,22c5,340b,599,1835,3951,165c,24f2,18ce,233c,2a2b,567 index 31 group 1
+   f06,11cc,ab8,5e1,320b,2493,1835,3951,2674,28ea,12d6,153a,232d,c4f index 31 group 1
+   f06,11cc,1638,22d1,3823,58b,8b5,3315,2c5c,2572,18da,22ae,b69,1467 index 31 group 1
+   2386,5e8,189a,1651,3823,d0d,2b5,2e38,30dc,1536,2955,134b,24e3,a6e index 31 group 1
+   2386,11d8,1a2a,761,2c0d,c93,10b5,171c,2a74,3472,1947,22cb,2939,4ee index 31 group 1
+   2386,191c,6b8,1561,28c9,e13,10a7,3c2a,24f4,11da,3253,74d,2935,a6e index 31 group 1
+   23c2,191c,1561,2a25,68d,c93,10ba,350e,2c78,9e6,1a4b,30d5,2339,676 index 31 group 1
+   2706,3d8,1932,18c5,3229,c8b,4b5,2b15,2c78,156c,309e,1653,21e3,a6e index 31 group 1
+   2706,9f0,309a,1a43,3a9,c8d,1435,3549,386c,11e6,b1e,22d5,2c33,67a index 31 group 1
+   2706,191c,3b8,2a61,14c9,c93,10a7,330b,3478,d72,28ce,21d5,e2d,1276 index 31 group 1
+   2706,1a1c,21b8,b61,14c9,c93,10a7,330b,3872,1574,9ce,22d5,2c2d,67a index 31 group 1
+   2706,21d8,1a32,18c5,1329,c8b,4b5,2b15,386c,d6a,119e,3453,22e3,67c index 31 group 1
+   270c,19a1,6b2,1a16,2c43,10d9,18f,3619,28bc,3172,b6a,22e5,d55,146e index 31 group 1
+   270c,19a1,22b2,1c16,e43,10d9,18f,3619,abc,386a,1366,24e5,2955,57a index 31 group 1
+   291a,1634,1a61,22c6,5ac,cc9,1193,f07,342e,2571,384d,135a,22b9,8f6 index 31 group 1
+   2932,131c,e51,30c5,5e8,c8e,12a3,2707,2a6c,3439,194b,22da,9b5,1476 index 31 group 1
+   2932,134c,1619,30e1,5aa,ac6,c95,2707,2a6c,2c59,192b,309e,3f1,1476 index 31 group 1
+   311a,e4c,d31,21e4,6aa,18c3,1295,2707,2a72,382d,1369,24d9,99e,1476 index 31 group 1
+   3134,2a49,d1a,14d1,3e2,128e,ca5,2707,346a,194d,1a33,21b9,28d6,67c index 31 group 1
+   3286,c9c,11b8,24e1,b49,713,927,1e70,388b,154e,3155,262d,287a,2f6 index 31 group 1
+   3286,11d8,cb2,d45,28a9,70b,335,1e68,3495,191e,2a53,3163,247c,2ee index 31 group 1
+time 3.1 s

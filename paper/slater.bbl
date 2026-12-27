@@ -1,0 +1,273 @@
+\begin{thebibliography}{10}
+
+\bibitem{Repository}
+{\AuthorName}.
+\newblock Programs, data and a formal proof for the largest {Slater} index.
+\newblock \RepositoryAddress, 2026.
+
+\bibitem{Alon2006}
+Noga Alon.
+\newblock Ranking tournaments.
+\newblock {\em SIAM Journal on Discrete Mathematics}, 20(1):137--142, 2006.
+\newblock \href {https://doi.org/10.1137/050623905}
+  {\path{doi:10.1137/050623905}}.
+
+\bibitem{Nanoda}
+Christopher~A. Bailey.
+\newblock nanoda\_lib, an external type checker for {L}ean 4.
+\newblock Source code.
+\newblock URL: \url{https://github.com/ammkrn/nanoda_lib}.
+
+\bibitem{Bermond1972}
+J.-C. Bermond.
+\newblock Ordres {\`a} distance minimum d'un tournoi et graphes partiels sans
+  circuits maximaux.
+\newblock {\em Math{\'e}matiques et sciences humaines}, 37:5--25, 1972.
+\newblock URL: \url{https://www.numdam.org/item/MSH_1972__37__5_0/}.
+
+\bibitem{BermondKodratoff1976}
+J.-C. Bermond and Y.~Kodratoff.
+\newblock Une heuristique pour le calcul de l'indice de transitivit{\'e} d'un
+  tournoi.
+\newblock {\em Revue fran{\c{c}}aise d'automatique, informatique, recherche
+  op{\'e}rationnelle. Informatique th{\'e}orique}, 10(R1):83--92, 1976.
+\newblock URL: \url{https://www.numdam.org/item/ITA_1976__10_1_83_0/}, \href
+  {https://doi.org/10.1051/ita/197610R100831}
+  {\path{doi:10.1051/ita/197610R100831}}.
+
+\bibitem{BoussairiEtAl2022}
+Abderrahim Boussa{\"i}ri, Abdelhak Cha{\"i}cha{\^a}, Brahim Chergui, Sara
+  Ezzahir, Soufiane Lakhlifi, and Souka{\"i}na Mahzoum.
+\newblock Spectral {S}later index of tournaments.
+\newblock {\em Electronic Journal of Linear Algebra}, 38:170--178, 2022.
+\newblock \href {https://doi.org/10.13001/ela.2022.6407}
+  {\path{doi:10.13001/ela.2022.6407}}.
+
+\bibitem{ConLeche}
+Joachim Breitner.
+\newblock con-leche, a consistent {L}ean checker.
+\newblock Source code, 2026.
+\newblock URL: \url{https://github.com/leanprover/con-leche}.
+
+\bibitem{ConRon}
+Joachim Breitner.
+\newblock con-ron, con-leche in {R}ust.
+\newblock Source code, 2026.
+\newblock URL: \url{https://github.com/leanprover/con-ron}.
+
+\bibitem{Carneiro2024}
+Mario Carneiro.
+\newblock {L}ean4{L}ean: Verifying a typechecker for {L}ean, in {L}ean.
+\newblock Preprint, arXiv:2403.14064, 2024.
+\newblock URL: \url{https://arxiv.org/abs/2403.14064}.
+
+\bibitem{CharbitThomasseYeo2007}
+Pierre Charbit, St{\'e}phan Thomass{\'e}, and Anders Yeo.
+\newblock The minimum feedback arc set problem is {NP}-hard for tournaments.
+\newblock {\em Combinatorics, Probability and Computing}, 16(1):1--4, 2007.
+\newblock \href {https://doi.org/10.1017/S0963548306007887}
+  {\path{doi:10.1017/S0963548306007887}}.
+
+\bibitem{HudryProgram}
+Ir{\`e}ne Charon and Olivier Hudry.
+\newblock A software for the linear ordering problem.
+\newblock Source code, T{\'e}l{\'e}com Paris.
+\newblock Accessed 25 December 2026.
+\newblock URL:
+  \url{https://perso.telecom-paristech.fr/hudry/tournament/median.html}.
+
+\bibitem{CharonHudry2003}
+Ir{\`e}ne Charon and Olivier Hudry.
+\newblock Links between the {S}later index and the {R}yser index of
+  tournaments.
+\newblock {\em Graphs and Combinatorics}, 19(3):309--322, 2003.
+\newblock \href {https://doi.org/10.1007/s00373-002-0510-z}
+  {\path{doi:10.1007/s00373-002-0510-z}}.
+
+\bibitem{CharonHudry2010}
+Ir{\`e}ne Charon and Olivier Hudry.
+\newblock An updated survey on the linear ordering problem for weighted or
+  unweighted tournaments.
+\newblock {\em Annals of Operations Research}, 175(1):107--158, 2010.
+\newblock \href {https://doi.org/10.1007/s10479-009-0648-7}
+  {\path{doi:10.1007/s10479-009-0648-7}}.
+
+\bibitem{Chaty1971}
+Guy Chaty.
+\newblock {\em Cheminements remarquables dans les graphes: existence,
+  obtention, conservation}.
+\newblock Th{\`e}se de doctorat d'{\'e}tat, Universit{\'e} Paris {VI}, 1971.
+
+\bibitem{Conitzer2006}
+Vincent Conitzer.
+\newblock Computing {S}later rankings using similarities among candidates.
+\newblock In {\em Proceedings of the 21st National Conference on Artificial
+  Intelligence (AAAI-06)}, pages 613--619, 2006.
+
+\bibitem{deMouraUllrich2021}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean} 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- {CADE} 28}, volume 12699 of {\em
+  Lecture Notes in Computer Science}, pages 625--635, Cham, 2021. Springer.
+\newblock \href {https://doi.org/10.1007/978-3-030-79876-5_37}
+  {\path{doi:10.1007/978-3-030-79876-5_37}}.
+
+\bibitem{ErdosMoon1965}
+P.~Erd{\H{o}}s and J.~W. Moon.
+\newblock On sets of consistent arcs in a tournament.
+\newblock {\em Canadian Mathematical Bulletin}, 8(3):269--271, 1965.
+\newblock \href {https://doi.org/10.4153/CMB-1965-017-1}
+  {\path{doi:10.4153/CMB-1965-017-1}}.
+
+\bibitem{ErdosMoser1964}
+P.~Erd{\H{o}}s and L.~Moser.
+\newblock On the representation of directed graphs as unions of orderings.
+\newblock {\em Publications of the Mathematical Institute of the Hungarian
+  Academy of Sciences, Series A}, 9:125--132, 1964.
+
+\bibitem{FernandezDeLaVega1983}
+W.~Fernandez de~la Vega.
+\newblock On the maximum cardinality of a consistent set of arcs in a random
+  tournament.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 35(3):328--332,
+  1983.
+\newblock \href {https://doi.org/10.1016/0095-8956(83)90060-6}
+  {\path{doi:10.1016/0095-8956(83)90060-6}}.
+
+\bibitem{Gunananthan2026}
+Dava~Xi Gunananthan.
+\newblock Tournaments with large {Slater} index on 16 to 29 players.
+\newblock Zenodo, dataset, version v1.0, 2026.
+\newblock Published 21 December 2026.
+\newblock \href {https://doi.org/10.5281/zenodo.25490588}
+  {\path{doi:10.5281/zenodo.25490588}}.
+
+\bibitem{HardouinDuparc1975}
+J.~Hardouin~Duparc.
+\newblock Quelques r{\'e}sultats sur \guillemotleft~l'indice de
+  transitivit{\'e}~\guillemotright{} de certains tournois.
+\newblock {\em Math{\'e}matiques et sciences humaines}, 51:35--41, 1975.
+\newblock URL: \url{https://www.numdam.org/item/MSH_1975__51__35_0/}.
+
+\bibitem{Jung1970}
+H.~A. Jung.
+\newblock On subgraphs without cycles in a tournament.
+\newblock In P.~Erd{\H{o}}s, A.~R{\'e}nyi, and Vera~T. S{\'o}s, editors, {\em
+  Combinatorial Theory and its Applications, {II} (Balatonf{\"u}red, 1969)},
+  volume~4 of {\em Colloquia Mathematica Societatis J{\'a}nos Bolyai}, pages
+  675--677. North-Holland, Amsterdam, 1970.
+
+\bibitem{Kotzig1975}
+Anton Kotzig.
+\newblock On the maximal order of cyclicity of antisymmetric directed graphs.
+\newblock {\em Discrete Mathematics}, 12(1):17--25, 1975.
+\newblock \href {https://doi.org/10.1016/0012-365X(75)90092-8}
+  {\path{doi:10.1016/0012-365X(75)90092-8}}.
+
+\bibitem{LairdSchamp2018}
+Robert~A. Laird and Brandon~S. Schamp.
+\newblock Calculating competitive intransitivity: computational challenges.
+\newblock {\em The American Naturalist}, 191(4):547--552, 2018.
+\newblock \href {https://doi.org/10.1086/696266} {\path{doi:10.1086/696266}}.
+
+\bibitem{Lawler1964}
+E.~Lawler.
+\newblock A comment on minimum feedback arc sets.
+\newblock {\em IEEE Transactions on Circuit Theory}, 11(2):296--297, 1964.
+\newblock \href {https://doi.org/10.1109/TCT.1964.1082291}
+  {\path{doi:10.1109/TCT.1964.1082291}}.
+
+\bibitem{McKayDigraphs}
+Brendan~D. McKay.
+\newblock Digraphs.
+\newblock Combinatorial data,
+  \url{https://users.cecs.anu.edu.au/~bdm/data/digraphs.html}.
+\newblock Accessed 26 December 2026.
+
+\bibitem{McKayPiperno2014}
+Brendan~D. McKay and Adolfo Piperno.
+\newblock Practical graph isomorphism, {II}.
+\newblock {\em Journal of Symbolic Computation}, 60:94--112, 2014.
+\newblock \href {https://doi.org/10.1016/j.jsc.2013.09.003}
+  {\path{doi:10.1016/j.jsc.2013.09.003}}.
+
+\bibitem{OEISA000568}
+{OEIS Foundation Inc.}
+\newblock Sequence {A000568}: Number of outcomes of unlabeled $n$-team
+  round-robin tournaments.
+\newblock The On-Line Encyclopedia of Integer Sequences, 2026.
+\newblock URL: \url{https://oeis.org/A000568}.
+
+\bibitem{OEISA003141}
+{OEIS Foundation Inc.}
+\newblock Sequence {A003141}: Minimum number of arcs whose reversal yields a
+  transitive tournament.
+\newblock The On-Line Encyclopedia of Integer Sequences, 2026.
+\newblock URL: \url{https://oeis.org/A003141}.
+
+\bibitem{Petraitis1979}
+Peter~S. Petraitis.
+\newblock Competitive networks and measures of intransitivity.
+\newblock {\em The American Naturalist}, 114(6):921--925, 1979.
+\newblock \href {https://doi.org/10.1086/283539} {\path{doi:10.1086/283539}}.
+
+\bibitem{Reid1969}
+K.~B. Reid.
+\newblock On sets of arcs containing no cycles in a tournament.
+\newblock {\em Canadian Mathematical Bulletin}, 12(3):261--264, 1969.
+\newblock \href {https://doi.org/10.4153/CMB-1969-032-x}
+  {\path{doi:10.4153/CMB-1969-032-x}}.
+
+\bibitem{ReidBrown1972}
+K.~B. Reid and Ezra Brown.
+\newblock Doubly regular tournaments are equivalent to skew {Hadamard}
+  matrices.
+\newblock {\em Journal of Combinatorial Theory, Series A}, 12(3):332--338,
+  1972.
+\newblock \href {https://doi.org/10.1016/0097-3165(72)90098-2}
+  {\path{doi:10.1016/0097-3165(72)90098-2}}.
+
+\bibitem{RemageThompson1966}
+Russell Remage, Jr. and W.~A. Thompson, Jr.
+\newblock Maximum-likelihood paired comparison rankings.
+\newblock {\em Biometrika}, 53(1-2):143--149, 1966.
+\newblock \href {https://doi.org/10.1093/biomet/53.1-2.143}
+  {\path{doi:10.1093/biomet/53.1-2.143}}.
+
+\bibitem{Satake2019}
+Shohei Satake.
+\newblock A constructive solution to a problem of ranking tournaments.
+\newblock {\em Discrete Mathematics}, 342(12):111613, 2019.
+\newblock \href {https://doi.org/10.1016/j.disc.2019.111613}
+  {\path{doi:10.1016/j.disc.2019.111613}}.
+
+\bibitem{Slater1961}
+Patrick Slater.
+\newblock Inconsistencies in a schedule of paired comparisons.
+\newblock {\em Biometrika}, 48(3-4):303--312, 1961.
+\newblock \href {https://doi.org/10.1093/biomet/48.3-4.303}
+  {\path{doi:10.1093/biomet/48.3-4.303}}.
+
+\bibitem{Spencer1971}
+J.~Spencer.
+\newblock Optimal ranking of tournaments.
+\newblock {\em Networks}, 1(2):135--138, 1971.
+\newblock \href {https://doi.org/10.1002/net.3230010204}
+  {\path{doi:10.1002/net.3230010204}}.
+
+\bibitem{Spencer1980}
+J.~Spencer.
+\newblock Optimally ranking unrankable tournaments.
+\newblock {\em Periodica Mathematica Hungarica}, 11(2):131--144, 1980.
+\newblock \href {https://doi.org/10.1007/BF02017965}
+  {\path{doi:10.1007/BF02017965}}.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {Lean} mathematical library.
+\newblock In {\em Proceedings of the 9th {ACM} {SIGPLAN} International
+  Conference on Certified Programs and Proofs}, pages 367--381. ACM, 2020.
+\newblock \href {https://doi.org/10.1145/3372885.3373824}
+  {\path{doi:10.1145/3372885.3373824}}.
+
+\end{thebibliography}
