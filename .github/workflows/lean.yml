@@ -1,0 +1,41 @@
+# Checks the formal proof in the folder lean/ after every change of it: builds it from nothing, compares it with the statement in
+# Challenge.lean, and runs all proof checkers that are distributed with Lean.
+name: Lean proof
+
+on:
+  push:
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+  pull_request:
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Lean and build the proof
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: true
+          use-github-cache: false
+      - name: Install the sandbox that the comparison needs
+        # Ubuntu 24.04 does not allow it to ordinary users without the last command.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Compare the proof with the statement, and check it with all checkers
+        # The comparison should start without the results of an earlier build.
+        working-directory: lean
+        run: |
+          rm -rf .lake/build
+          lake comparator --paranoid
