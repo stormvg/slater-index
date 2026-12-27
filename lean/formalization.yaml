@@ -1,0 +1,210 @@
+# Metadata of the formal proof in the format formalization.yaml (https://github.com/mathlib-initiative/formalization.yaml), with
+# the separate entries for name, ORCID iD and GitHub account that the Palomar registry accepts.
+version: "v0.4"
+
+project:
+  name: "The largest Slater index of a tournament with n vertices for all n <= 15"
+  description: >-
+    The Slater index of a tournament is the least number of arcs whose reversal makes it transitive, that is, the size of
+    a minimum feedback arc set. Let I(n) be the largest Slater index of a tournament with n vertices (OEIS A003141). The
+    theorem gives I(n) for all n <= 15; for n = 0, ..., 15 the values are 0, 0, 0, 1, 1, 3, 4, 7, 8, 12, 15, 20, 22, 28,
+    31, 38. The values for n <= 13 are due to Reid (1969), Bermond (1972) and Hardouin Duparc (1975). For n = 14 and
+    n = 15 Hardouin Duparc proved the bounds 31-32 and 38-39, which are also those in the survey of Charon and Hudry
+    (2010); the theorem shows that I(14) = 31 and I(15) = 38. Hence Bermond's conjecture I(2p+1) = I(2p) + p of 1972,
+    which the earlier values confirm for p <= 6, also holds for p = 7. The bound I(14) <= 31 is proved by an exhaustive
+    search over the arcs between two halves of the tournament, which an inequality of Bermond keeps short; the search is
+    evaluated by the kernel of Lean. Erdős and Moon (1965) asked for the complementary number n(n-1)/2 - I(n), the largest
+    k such that every tournament with n vertices contains k arcs without a directed cycle, and gave bounds for it. Since
+    then I(n) has been studied in the extremal theory of tournaments and in work on the linear ordering problem. It is
+    also the constant M in the index t = 1 - s/M by which ecologists measure the intransitivity of competition between n
+    species (Petraitis 1979); the formula for M given there does not hold for n >= 7 (Laird and Schamp 2018).
+  authors:
+    - name: "Anton Storm van's Gravesande"
+      orcid: "0009-0001-3953-4662"
+      github: "stormvg"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Anton Storm van's Gravesande"
+      orcid: "0009-0001-3953-4662"
+      github: "stormvg"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C35", "05-08"]
+
+sources:
+  - title: "The largest Slater index of tournaments with up to 19 vertices"
+    authors:
+      - "Anton Storm van's Gravesande"
+    type: "paper"
+    location: "Theorem 1 for n = 14 and n = 15, and Section 7; the source of the paper is in the folder paper/ of this repository"
+    relationship: "formalizes"
+    note: >-
+      The paper presents the values for n = 14, ..., 19. The formal proof covers the values I(n) for n <= 15 and follows
+      the method of the paper: the splitting inequality (Lemma 6), the search (Section 5) and Proposition 9. The other
+      results of the paper are not formalized, see status.scope. A search of zbMATH Open, Crossref, OpenAlex, arXiv, HAL,
+      Numdam, Zenodo and the OEIS in December 2026 found no earlier proof that I(14) = 31 or I(15) = 38; MathSciNet and
+      Google Scholar were not searched.
+    author_endorsement: "participated"
+  - title: "On sets of arcs containing no cycles in a tournament"
+    authors:
+      - "K. B. Reid"
+    id: "doi:10.4153/CMB-1969-032-x"
+    type: "paper"
+    location: "Canadian Mathematical Bulletin 12(3), 261-264, 1969"
+    relationship: "independently-proves"
+    note: >-
+      Gives the complementary number n(n-1)/2 - I(n) for 2 <= n <= 9 (p. 263). The formal proof takes its upper bounds for
+      even n from the splitting inequality of Bermond, not from this paper. The step from 8 to 9 vertices is the same, and
+      for n = 3, ..., 7 and n = 9 the examples are the tournaments named there.
+    author_endorsement: "not-contacted"
+  - title: "Ordres à distance minimum d'un tournoi et graphes partiels sans circuits maximaux"
+    authors:
+      - "J.-C. Bermond"
+    id: "https://www.numdam.org/item/MSH_1972__37__5_0/"
+    type: "paper"
+    location: "Mathématiques et sciences humaines 37, 5-25, 1972"
+    relationship: "adapts"
+    note: >-
+      Proves I(10) = 15, I(11) = 20 (pp. 21-22) and I(13) <= 28 (p. 14), and states I(12) <= 22 without printing the proof
+      (p. 23). The formal proof uses the splitting inequality of this paper (proposition on p. 11) and, for n = 10 and 11,
+      its tournament of the squares modulo 11 (p. 21); the upper bounds for n = 10 and 12 come from the search. The
+      conjecture I(2p+1) = I(2p) + p is stated on p. 24.
+    author_endorsement: "not-contacted"
+  - title: "Quelques résultats sur « l'indice de transitivité » de certains tournois"
+    authors:
+      - "J. Hardouin Duparc"
+    id: "https://www.numdam.org/item/MSH_1975__51__35_0/"
+    type: "paper"
+    location: "Mathématiques et sciences humaines 51, 35-41, 1975"
+    relationship: "independently-proves"
+    note: >-
+      Gives I(12) = 22 and I(13) = 28 by tournaments that attain upper bounds stated by Bermond, and the bounds
+      31 <= I(14) <= 32 and 38 <= I(15) <= 39. The formal proof improves the last two upper bounds by 1. It proves the two
+      lower bounds with an explicit tournament with 15 vertices (D_1(Q_7) in the paper) and with the same tournament
+      without its last vertex. The page with Hardouin Duparc's own example (annexe E) is missing from the online copy, so
+      the examples have not been compared. For n = 13 the example is one of the two tournaments that he knew (p. 38).
+    author_endorsement: "not-contacted"
+  - title: "An updated survey on the linear ordering problem for weighted or unweighted tournaments"
+    authors:
+      - "Irène Charon"
+      - "Olivier Hudry"
+    id: "doi:10.1007/s10479-009-0648-7"
+    type: "paper"
+    location: "Annals of Operations Research 175, 107-158, 2010; the table is on p. 127"
+    relationship: "background"
+    note: "Collects the values for n <= 13 and the bounds for 14 <= n <= 31, with 31-32 for n = 14 and 38-39 for n = 15."
+    author_endorsement: "not-contacted"
+  - title: "On sets of consistent arcs in a tournament"
+    authors:
+      - "P. Erdős"
+      - "J. W. Moon"
+    id: "doi:10.4153/CMB-1965-017-1"
+    type: "paper"
+    location: "Canadian Mathematical Bulletin 8(3), 269-271, 1965"
+    relationship: "background"
+    note: >-
+      Gives bounds for the complementary number n(n-1)/2 - I(n), the largest k such that every tournament with n vertices
+      contains k arcs without a directed cycle. The step I(2q+1) <= I(2q) + q of the formal proof is the induction step
+      of this paper.
+  - title: "Inconsistencies in a schedule of paired comparisons"
+    authors:
+      - "Patrick Slater"
+    id: "doi:10.1093/biomet/48.3-4.303"
+    type: "paper"
+    location: "Biometrika 48(3-4), 303-312, 1961"
+    relationship: "background"
+    note: "Introduces the index."
+  - title: "Competitive networks and measures of intransitivity"
+    authors:
+      - "Peter S. Petraitis"
+    id: "doi:10.1086/283539"
+    type: "paper"
+    location: "The American Naturalist 114(6), 921-925, 1979"
+    relationship: "background"
+    note: "Introduces the index t = 1 - s/M; M is I(n)."
+  - title: "Calculating competitive intransitivity: computational challenges"
+    authors:
+      - "Robert A. Laird"
+      - "Brandon S. Schamp"
+    id: "doi:10.1086/696266"
+    type: "paper"
+    location: "The American Naturalist 191(4), 547-552, 2018"
+    relationship: "background"
+    note: "Uses I(n), there called M, in the index t = 1 - s/M of Petraitis (1979) for the intransitivity of competition."
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-06-000078"
+    relationship: "independent"
+    note: >-
+      Shows that some tournament with 18 vertices has disjoint Banks, Slater and Copeland sets. It counts the arcs against
+      a ranking as this project does, but contains nothing on the largest index. No code is shared. Two later entries,
+      PALOMAR-2026-12-07-000041 and PALOMAR-2026-12-08-000013, treat further solution sets with 177 and 204 vertices.
+  - id: "doi:10.5281/zenodo.25490629"
+    relationship: "independent"
+    note: >-
+      Shows that 14 is the least number of vertices of a tournament with disjoint Banks and Slater sets (evaluated with
+      native_decide). It contains nothing on the largest index. No code is shared.
+
+status:
+  scope: >-
+    Proved are the exact values of I(n) for all n <= 15, both the upper bounds for all tournaments and the lower bounds by
+    explicit tournaments. The whole search for n = 14 is evaluated by the kernel (decide +kernel); no result is taken from
+    outside. Not formalized are the other results of the paper, among them the values for 16 <= n <= 19, Bermond's
+    Conjectures 1 and 3 (Corollary 2), the numbers and lists of the tournaments that attain I(n) (Theorem 3), and the
+    bounds for n >= 20.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Slater.largest_slaterIndex"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The AI system had a cloud computer with Lean 4.37.1 and Mathlib. It found the mathematical argument with the help of
+        its own search programs, and wrote all definitions, statements, proofs and comments, the scripts in tools/ and this file.
+      cost:
+        wall_time: "less than one day for the formal proof"
+        hardware: "cloud container with 4 processor cores and 16 GB of memory"
+      prompting_notes: >-
+        The author set the problem (is the largest Slater index for 14 vertices 31 or 32?) and asked for a complete result
+        of professional standard that anyone can verify independently.
+  notes: >-
+    The author chose the problem, directed the work and reviewed the paper, and takes full responsibility for the
+    content. Under this direction, the AI system Claude developed the arguments, programs and formal proof, searched the
+    literature and drafted the texts. The paper contains the same statement.
+
+fidelity:
+  divergences: >-
+    The paper defines the Slater index as the least number of backward arcs in a ranking and states that this is the least
+    number of arcs whose reversal makes the tournament transitive; the formal definition is the second one, and the proof
+    contains the translation between the two (Slater/Main.lean). The vertex set is Fin n. The trivial case n = 0 with the
+    value 0, which is not in Table 1 of the paper, is included. For n = 14 the formal proof uses Proposition 9 of the
+    paper, so its search is shorter than the one of the C++ program in this repository.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Separate sessions of the same AI system"
+  notes: "Separate sessions of the AI system compared the definitions and the statement with the literature and checked the files of this folder. The author reviewed the Lean files and the paper that describes the proof. The proof is accepted by the kernel of Lean and by the four other checkers that are distributed with it (lean4lean, nanoda, con-leche, con-ron). A review by an independent person has not taken place yet."
+
+alignment:
+  namespace: "Slater"
+  statements:
+    - source: "Theorem 1 of the paper for n = 14 and n = 15, and the row I(n) of its Table 1 for n <= 15"
+      lean: "Slater.largest_slaterIndex"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Entry n of the list is the greatest element of the set of the Slater indices of all tournaments on Fin n, for n = 0,
+        ..., 15. IsGreatest contains both that the value is attained and that no tournament has a larger index.
+
+acknowledgements: "The proof uses the library Mathlib and an inequality of J.-C. Bermond (1972)."

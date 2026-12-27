@@ -1,0 +1,22 @@
+name = "slater"
+version = "1.0.0"
+description = "The largest Slater index of a tournament with n vertices for all n <= 15"
+keywords = ["combinatorics", "tournament", "slater-index", "feedback-arc-set"]
+license = "Apache-2.0"
+defaultTargets = ["Slater", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Slater"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
