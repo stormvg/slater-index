@@ -1,0 +1,26 @@
+# Runs the complete machine check of the Palomar registry (https://palomar-registry.org) for the proof in the folder lean/.
+# It is only started by hand (page "Actions", "Palomar test run", "Run workflow"), and it submits nothing.
+# The long number after "@" and in pipeline_commit is the version of the check; both must be the same.
+name: Palomar test run
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path": "lean",
+        "comparator_config_path": "lean/comparator.json",
+        "formalization_metadata_path": "lean/formalization.yaml",
+        "authorization_relationship": "I am a responsible author or maintainer"}
