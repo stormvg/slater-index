@@ -1,8 +1,8 @@
 # The largest Slater index of tournaments with up to 19 vertices
 
-The *Slater index* of a tournament is the least number of arcs whose reversal makes it transitive. Let I(n) be the
-largest Slater index of a tournament with n vertices ([OEIS A003141](https://oeis.org/A003141)). This repository contains
-the programs and the data for the values
+A *tournament* is a directed graph with exactly one arc between any two vertices. Its *Slater index* is the least number of arcs
+whose reversal makes it transitive. Let I(n) be the largest Slater index of a tournament with n vertices
+([OEIS A003141](https://oeis.org/A003141)). This repository contains the programs and the data for the values
 
 | n | 14 | 15 | 16 | 17 | 18 | 19 |
 |---|---|---|---|---|---|---|
@@ -19,6 +19,8 @@ Numdam, Zenodo and the OEIS, but not MathSciNet and Google Scholar.)
 
 Author: Anton Storm van's Gravesande. The paper is in [`paper/`](paper/).
 
+- Paper on Hexagon: https://hexagonmath.org/2612.09736
+- Permanent copy at Software Heritage (the state cited in the paper): [swh:1:dir:417c7cd7448114cb3306512fc10487ace8efdbe4](https://archive.softwareheritage.org/swh:1:dir:417c7cd7448114cb3306512fc10487ace8efdbe4)
 
 ## What each value rests on
 
@@ -105,9 +107,9 @@ The formal proof is checked in the folder `lean/`; see [`lean/README.md`](lean/R
 
 ## Method in brief
 
-Let n = 2q and suppose that i(T) ≥ t. A vertex is *low* if at most q−1 others beat it. T or its reverse has at least q low
-vertices; let P be q of them and Q the rest. For every subset U of P, with k = |P∖U|, rank P∖U first and then Q∪U. This
-gives an inequality of Bermond (1972),
+Let T be a tournament with n = 2q vertices and index at least t, and write i(X) for the index of the tournament that T induces on a
+set X of vertices. A vertex is *low* if at most q−1 others beat it. T or its reverse has at least q low vertices; let P be q of them
+and Q the rest. For every subset U of P, with k = |P∖U|, rank P∖U first and then Q∪U. This gives an inequality of Bermond (1972),
 
     i(Q∪U) ≥ t − i(P∖U) − (q−1)k + k(k−1)/2 .
 

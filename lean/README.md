@@ -20,11 +20,14 @@ were not searched.
 These results rest on the programs of this repository ([overview](../README.md#what-each-value-rests-on)); they are not formalized.
 
 **Who uses these numbers.** P. Erdős and J. W. Moon (1965) asked for the complementary number n(n−1)/2 − I(n), the largest k such that
-every tournament with n vertices contains k arcs without a directed cycle, and gave bounds for it. Since then I(n) has been studied in
-the extremal theory of tournaments and in work on the linear ordering problem. Bermond conjectured in 1972 that I(2p+1) = I(2p) + p; the
-earlier values confirm this for p ≤ 6, the values proved here also for p = 7. I(n) is also the constant M in the index t = 1 − s/M by
-which ecologists measure the intransitivity of competition between n species ([Petraitis 1979](https://doi.org/10.1086/283539)); the
-formula for M given there does not hold for n ≥ 7 ([Laird and Schamp 2018](https://doi.org/10.1086/696266)).
+every tournament with n vertices contains k arcs without a directed cycle, and gave bounds for it. J. Spencer
+([1971](https://doi.org/10.1002/net.3230010204), [1980](https://doi.org/10.1007/BF02017965)) and W. Fernandez de la Vega
+([1983](https://doi.org/10.1016/0095-8956(83)90060-6)) showed that n(n−1)/4 − I(n) is of order n^(3/2); exact values are known only for
+small n. Bermond conjectured in 1972 that I(2p+1) = I(2p) + p; the earlier values confirm this for p ≤ 6, the values proved here also for
+p = 7. As Bermond noted, the conjecture implies that for odd n every tournament with the largest index is regular, that is, each vertex
+beats (n−1)/2 others. I(n) also appears in work on the linear ordering problem, and it is the constant M in the index t = 1 − s/M by which
+ecologists measure the intransitivity of competition between n species ([Petraitis 1979](https://doi.org/10.1086/283539)); the formula for
+M given there does not hold for n ≥ 7 ([Laird and Schamp 2018](https://doi.org/10.1086/696266)).
 
 ## The statement
 
@@ -86,6 +89,9 @@ A complete output of both commands is in [`../logs/lean.txt`](../logs/lean.txt),
 [`../.github/workflows/lean.yml`](../.github/workflows/lean.yml) repeats them on GitHub after every change of this folder.
 
 ## How the proof goes
+
+There are more than 2.8 · 10^16 tournaments with 14 vertices up to isomorphism ([OEIS A000568](https://oeis.org/A000568)). The proof does
+not list them; it splits the vertices into two halves and searches the arcs between them.
 
 **Rankings.** For a ranking of the vertices, call an arc *backward* if the lower placed vertex beats the higher placed one. The Slater
 index is the least number of backward arcs of a ranking (`Main.lean`). Everything else is about backward arcs.
@@ -181,6 +187,7 @@ with disjoint Banks and Slater sets. They answer other questions, and nothing fr
 Author and maintainer: Anton Storm van's Gravesande. The author chose the problem, directed the work, reviewed the Lean files and the paper that
 describes the proof, and takes full responsibility for the content. Under this direction, the AI system Claude developed the formal proof:
 the definitions, the statement, all proofs, the comments and this text. Separate sessions of the AI system compared the definitions and the
-statement with the literature and checked the files of this folder. A review by an independent person has not taken place yet.
+statement with the literature and checked the files of this folder. The author understands the paper fully and the Lean proofs in part. A
+review by an independent person has not taken place yet.
 
 [Apache License 2.0](../LICENSE).
